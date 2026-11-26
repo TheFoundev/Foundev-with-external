@@ -1,0 +1,1070 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F7F4EE">
+    <meta name="description" content="Manage the Foundev project catalogue, project packages and publication.">
+
+    <title>Projects — Foundev Super Admin</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/admin-sidebar.css">
+    <link rel="stylesheet" href="css/admin-projects.css">
+
+    <script src="js/admin-layout.js" defer></script>
+    <script src="js/admin-projects.js" defer></script>
+</head>
+
+<body class="admin-page admin-dashboard-body">
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    
+<!-- SHARED SIDEBAR -->
+<aside class="admin-sidebar" id="admin-sidebar">
+
+    <div class="admin-sidebar-header">
+        <a href="dashboard.html"
+           class="admin-sidebar-brand"
+           aria-label="Foundev Admin Dashboard">
+            <img src="../assets/images/foundev-logo.png" alt="Foundev">
+        </a>
+        <span class="admin-sidebar-label">ADMIN CONSOLE</span>
+    </div>
+
+    <nav class="admin-sidebar-nav" aria-label="Admin navigation">
+
+        <div class="admin-nav-section">
+            <span class="admin-nav-heading">WORKSPACE</span>
+
+            <!-- OVERVIEW -->
+            <a class="admin-nav-link" href="dashboard.html">
+                <span class="admin-nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                    </svg>
+                </span>
+                <span class="admin-nav-label">Overview</span>
+            </a>
+
+            <!-- INSTITUTE APPLICATIONS -->
+            <a class="admin-nav-link" href="institute-applications.html">
+                <span class="admin-nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3 21 8 12 13 3 8 12 3Z"/>
+                        <path d="M5 11V17L12 21L19 17V11"/>
+                        <path d="M12 13V21"/>
+                    </svg>
+                </span>
+                <span class="admin-nav-label">Institute Applications</span>
+                <span class="admin-nav-badge" id="admin-pending-badge" hidden>0</span>
+            </a>
+
+            <!-- INSTITUTIONS -->
+            <a class="admin-nav-link" href="institutions.html">
+                <span class="admin-nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 21H21M5 21V8L12 4L19 8V21"/>
+                        <path d="M9 11H9.01M15 11H15.01"/>
+                        <path d="M9 15H9.01M15 15H15.01"/>
+                        <path d="M10 21V18H14V21"/>
+                    </svg>
+                </span>
+                <span class="admin-nav-label">Institutions</span>
+            </a>
+
+            <!-- STUDENTS -->
+            <a class="admin-nav-link" href="students.html">
+                <span class="admin-nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="9" cy="8" r="4"/>
+                        <path d="M2 21V19C2 15.7 4.7 13 8 13H10C13.3 13 16 15.7 16 19V21"/>
+                        <path d="M16 4.5A4 4 0 0 1 16 12"/>
+                        <path d="M18 14C20.2 14.8 22 17 22 20V21"/>
+                    </svg>
+                </span>
+                <span class="admin-nav-label">Students</span>
+            </a>
+
+            <!-- MENTORS -->
+            <a class="admin-nav-link" href="mentors.html">
+                <span class="admin-nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 21V19C4 15.7 6.7 13 10 13H14C17.3 13 20 15.7 20 19V21"/>
+                        <path d="M9 18H15"/>
+                    </svg>
+                </span>
+                <span class="admin-nav-label">Mentors</span>
+            </a>
+
+            <!-- PROJECTS: ACTIVE ON THIS PAGE -->
+            <a class="admin-nav-link active"
+               href="projects.html"
+               aria-current="page">
+                <span class="admin-nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="18" height="18" rx="3"/>
+                        <path d="M3 9H21M9 9V21M15 9V21"/>
+                    </svg>
+                </span>
+                <span class="admin-nav-label">Projects</span>
+            </a>
+
+            <!-- PROJECT PRICING -->
+            <a class="admin-nav-link" href="project-pricing.html">
+                <span class="admin-nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="16" rx="2"/>
+                        <path d="M7 9H17"/>
+                        <path d="M7 13H11"/>
+                        <path d="M15 13H17"/>
+                        <path d="M7 17H11"/>
+                    </svg>
+                </span>
+                <span class="admin-nav-label">Project Pricing</span>
+            </a>
+<a class="admin-nav-link" href="institute-project-access.html">
+    <span class="admin-nav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+            <path d="M3 21h18"/>
+            <path d="M5 21V7l7-4 7 4v14"/>
+            <path d="M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/>
+            <path d="M10 21v-4h4v4"/>
+            <path d="M19 9h2v8h-2"/>
+        </svg>
+    </span>
+    <span class="admin-nav-label">Institute Project Access</span>
+</a>
+            <!-- LEARNING CONTENT -->
+            <a class="admin-nav-link" href="learning-content.html">
+                <span class="admin-nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 3H15L20 8V21H4Z"/>
+                        <path d="M15 3V8H20"/>
+                        <path d="M8 12H16"/>
+                        <path d="M8 16H16"/>
+                    </svg>
+                </span>
+                <span class="admin-nav-label">Learning Content</span>
+            </a>
+
+        </div>
+
+        <!-- INSIGHTS & CONTROL -->
+        <div class="admin-nav-section">
+            <span class="admin-nav-heading">INSIGHTS &amp; CONTROL</span>
+
+            <!-- AI ANALYTICS -->
+            <a class="admin-nav-link" href="analytics.html">
+                <span class="admin-nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 3V21H21"/>
+                        <path d="M7 15L11 11L14 14L21 6"/>
+                        <path d="M16 6H21V11"/>
+                    </svg>
+                </span>
+                <span class="admin-nav-label">AI Analytics</span>
+            </a>
+
+            <!-- AUDIT LOGS -->
+            <a class="admin-nav-link" href="audit-logs.html">
+                <span class="admin-nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="4" y="3" width="16" height="18" rx="2"/>
+                        <path d="M8 8H16M8 12H16M8 16H13"/>
+                    </svg>
+                </span>
+                <span class="admin-nav-label">Audit Logs</span>
+            </a>
+
+            <!-- SETTINGS -->
+            <a class="admin-nav-link" href="settings.html">
+                <span class="admin-nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 2V5M12 19V22M2 12H5M19 12H22"/>
+                        <path d="M5 5L7 7M17 17L19 19M19 5L17 7M7 17L5 19"/>
+                    </svg>
+                </span>
+                <span class="admin-nav-label">Settings</span>
+            </a>
+
+        </div>
+
+    </nav>
+
+    <!-- SIDEBAR BOTTOM -->
+    <div class="admin-sidebar-bottom">
+
+        <div class="admin-sidebar-help">
+            <span class="admin-help-dot"></span>
+            <div>
+                <strong>Admin workspace</strong>
+                <small>Foundev platform control</small>
+            </div>
+        </div>
+
+        <button type="button"
+                class="admin-logout-btn"
+                id="admin-logout-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 17L15 12L10 7"/>
+                <path d="M15 12H3"/>
+                <path d="M12 3H19C20.1 3 21 3.9 21 5V19C21 20.1 20.1 21 19 21H12"/>
+            </svg>
+            <span>Sign out</span>
+        </button>
+
+        <div class="admin-sidebar-version">
+            FOUNDEV ADMIN · V1.0
+        </div>
+
+    </div>
+
+</aside>
+
+<!-- MOBILE BACKDROP -->
+<div class="admin-sidebar-backdrop" id="admin-sidebar-backdrop"></div>
+
+
+    <!-- MAIN AREA -->
+    <div class="admin-main-area">
+
+        <!-- TOPBAR -->
+        <header class="admin-topbar">
+
+            <div class="admin-topbar-left">
+
+                <button type="button"
+                        class="admin-sidebar-toggle"
+                        id="admin-sidebar-toggle"
+                        aria-label="Open navigation"
+                        aria-controls="admin-sidebar"
+                        aria-expanded="false">
+                    ☰
+                </button>
+
+                <div class="admin-topbar-meta">
+
+                    <nav class="admin-breadcrumbs" aria-label="Breadcrumb">
+                        <span>Super Admin</span>
+                        <span aria-hidden="true">/</span>
+                        <span>Projects</span>
+                    </nav>
+
+                    <h1 class="admin-page-title">Project Management</h1>
+
+                </div>
+
+            </div>
+
+            <div class="admin-topbar-right">
+
+                <div class="admin-topbar-date" id="admin-current-date"></div>
+
+                <div class="admin-user">
+
+                    <div class="admin-user-avatar" id="admin-user-avatar">
+                        A
+                    </div>
+
+                    <div class="admin-user-meta">
+
+                        <span class="admin-user-name" id="admin-user-name">
+                            Administrator
+                        </span>
+
+                        <span class="admin-user-role">
+                            Super Admin
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <main class="admin-content">
+
+            <!-- WELCOME BANNER -->
+            <section class="admin-welcome-banner project-welcome-banner">
+
+                <div class="admin-welcome-copy">
+
+                    <span class="admin-eyebrow">
+                        PROJECT ECOSYSTEM
+                    </span>
+
+                    <h2>
+                        Build the <span>catalogue.</span>
+                    </h2>
+
+                    <p>
+                        Manage project packages, organise domains,
+                        classify projects and control what appears
+                        across the Foundev platform.
+                    </p>
+
+                </div>
+
+                <div class="admin-welcome-decoration" aria-hidden="true">
+
+                    <div class="admin-decoration-ring admin-decoration-ring-one"></div>
+
+                    <div class="admin-decoration-ring admin-decoration-ring-two"></div>
+
+                    <div class="admin-decoration-center">
+                        P
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- PROJECT METRICS -->
+            <section class="admin-section">
+
+                <div class="admin-section-heading">
+
+                    <div>
+                        <span class="admin-section-kicker">AT A GLANCE</span>
+                        <h2>Project overview</h2>
+                    </div>
+
+                    <span class="admin-data-label">
+                        <span class="admin-data-dot"></span>
+                        <span id="project-data-status">
+                            Connecting to catalogue
+                        </span>
+                    </span>
+
+                </div>
+
+                <div class="admin-summary-grid project-summary-grid">
+
+                    <article class="admin-card admin-stat-card">
+
+                        <div class="admin-stat-top">
+                            <span class="admin-stat-label">Total projects</span>
+                        </div>
+
+                        <div class="admin-stat-value" id="metric-total">—</div>
+
+                        <div class="admin-stat-footer">
+                            All catalogue records
+                        </div>
+
+                    </article>
+
+                    <article class="admin-card admin-stat-card">
+
+                        <div class="admin-stat-top">
+                            <span class="admin-stat-label">Published</span>
+                        </div>
+
+                        <div class="admin-stat-value" id="metric-published">—</div>
+
+                        <div class="admin-stat-footer">
+                            Available for discovery
+                        </div>
+
+                    </article>
+
+                    <article class="admin-card admin-stat-card">
+
+                        <div class="admin-stat-top">
+                            <span class="admin-stat-label">Mini projects</span>
+                        </div>
+
+                        <div class="admin-stat-value" id="metric-mini">—</div>
+
+                        <div class="admin-stat-footer">
+                            Smaller-scope projects
+                        </div>
+
+                    </article>
+
+                    <article class="admin-card admin-stat-card">
+
+                        <div class="admin-stat-top">
+                            <span class="admin-stat-label">Major projects</span>
+                        </div>
+
+                        <div class="admin-stat-value" id="metric-major">—</div>
+
+                        <div class="admin-stat-footer">
+                            Larger-scope projects
+                        </div>
+
+                    </article>
+
+                    <article class="admin-card admin-stat-card">
+
+                        <div class="admin-stat-top">
+                            <span class="admin-stat-label">Beginner</span>
+                        </div>
+
+                        <div class="admin-stat-value" id="metric-beginner">—</div>
+
+                        <div class="admin-stat-footer">
+                            Beginner-level projects
+                        </div>
+
+                    </article>
+
+                    <article class="admin-card admin-stat-card">
+
+                        <div class="admin-stat-top">
+                            <span class="admin-stat-label">Intermediate</span>
+                        </div>
+
+                        <div class="admin-stat-value" id="metric-intermediate">—</div>
+
+                        <div class="admin-stat-footer">
+                            Intermediate-level projects
+                        </div>
+
+                    </article>
+
+                    <article class="admin-card admin-stat-card">
+
+                        <div class="admin-stat-top">
+                            <span class="admin-stat-label">Advanced</span>
+                        </div>
+
+                        <div class="admin-stat-value" id="metric-advanced">—</div>
+
+                        <div class="admin-stat-footer">
+                            Advanced-level projects
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- CREATE / EDIT PROJECT -->
+            <section class="admin-section" id="project-form-section">
+
+                <div class="admin-section-heading">
+
+                    <div>
+                        <span class="admin-section-kicker">
+                            CATALOGUE MANAGEMENT
+                        </span>
+
+                        <h2 id="project-form-heading">
+                            Add a project
+                        </h2>
+                    </div>
+
+                    <span class="project-form-indicator" id="project-form-mode">
+                        NEW PROJECT
+                    </span>
+
+                </div>
+
+                <article class="admin-card project-editor-card">
+
+                    <div class="project-editor-intro">
+
+                        <h3>Project information</h3>
+
+                        <p>
+                            Enter the details students and institute
+                            administrators will see when browsing
+                            the project catalogue.
+                        </p>
+
+                    </div>
+
+                    <form id="project-form" enctype="multipart/form-data">
+
+                        <input type="hidden" id="project-id" name="id">
+
+                        <div class="project-form-grid">
+
+                            <!-- PROJECT NAME -->
+                            <div class="admin-form-field">
+
+                                <label for="project-name">
+                                    Project name *
+                                </label>
+
+                                <input type="text"
+                                       id="project-name"
+                                       name="title"
+                                       maxlength="180"
+                                       placeholder="e.g. AI-Based Disease Prediction"
+                                       required>
+
+                            </div>
+
+                            <!-- DOMAIN -->
+                            <div class="admin-form-field">
+
+                                <label for="project-domain">
+                                    Domain *
+                                </label>
+
+                                <select id="project-domain"
+                                        name="domain"
+                                        required>
+
+                                    <option value="">Select a domain</option>
+
+                                    <option>Artificial Intelligence &amp; Machine Learning</option>
+                                    <option>Data Science &amp; Analytics</option>
+                                    <option>Cybersecurity</option>
+                                    <option>Web Development</option>
+                                    <option>Mobile App Development</option>
+                                    <option>Internet of Things</option>
+                                    <option>Cloud Computing</option>
+                                    <option>Blockchain</option>
+                                    <option>Computer Vision</option>
+                                    <option>Natural Language Processing</option>
+                                    <option>Robotics</option>
+                                    <option>Software Engineering</option>
+                                    <option>Embedded Systems</option>
+                                    <option>Other</option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- PROJECT TYPE -->
+                            <div class="admin-form-field project-full-width"
+                                 id="project-classification-group">
+
+                                <label>Project classification</label>
+
+                                <div class="project-type-options">
+
+                                    <label class="project-type-card">
+
+                                        <input type="radio"
+                                               name="project_type"
+                                               value="mini">
+
+                                        <span class="project-type-content">
+
+                                            <strong>Mini Project</strong>
+
+                                            <small>
+                                                Focused implementation with a smaller scope.
+                                            </small>
+
+                                        </span>
+
+                                    </label>
+
+                                    <label class="project-type-card">
+
+                                        <input type="radio"
+                                               name="project_type"
+                                               value="major">
+
+                                        <span class="project-type-content">
+
+                                            <strong>Major Project</strong>
+
+                                            <small>
+                                                Comprehensive project with broader functionality.
+                                            </small>
+
+                                        </span>
+
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            <!-- DIFFICULTY LEVEL -->
+                            <div class="admin-form-field project-full-width"
+                                 id="project-difficulty-group">
+
+                                <label>Difficulty level</label>
+
+                                <div class="project-type-options">
+
+                                    <label class="project-type-card">
+
+                                        <input type="radio"
+                                               name="difficulty_level"
+                                               value="beginner">
+
+                                        <span class="project-type-content">
+
+                                            <strong>Beginner</strong>
+
+                                            <small>
+                                                For students who are new to the technology.
+                                            </small>
+
+                                        </span>
+
+                                    </label>
+
+                                    <label class="project-type-card">
+
+                                        <input type="radio"
+                                               name="difficulty_level"
+                                               value="intermediate">
+
+                                        <span class="project-type-content">
+
+                                            <strong>Intermediate</strong>
+
+                                            <small>
+                                                For students with foundational technical knowledge.
+                                            </small>
+
+                                        </span>
+
+                                    </label>
+
+                                    <label class="project-type-card">
+
+                                        <input type="radio"
+                                               name="difficulty_level"
+                                               value="advanced">
+
+                                        <span class="project-type-content">
+
+                                            <strong>Advanced</strong>
+
+                                            <small>
+                                                For students ready to build complex solutions.
+                                            </small>
+
+                                        </span>
+
+                                    </label>
+
+                                </div>
+
+                                <p class="project-help-text">
+                                    Select either Mini/Major classification
+                                    or one difficulty level. You cannot select both.
+                                </p>
+
+                            </div>
+
+                            <!-- DESCRIPTION -->
+                            <div class="admin-form-field project-full-width">
+
+                                <label for="project-description">
+                                    Description *
+                                </label>
+
+                                <textarea id="project-description"
+                                          name="description"
+                                          rows="4"
+                                          maxlength="10000"
+                                          placeholder="Describe the project, its features and learning outcomes."
+                                          required></textarea>
+
+                            </div>
+
+                            <!-- TECHNOLOGY STACK -->
+                            <div class="admin-form-field project-full-width">
+
+                                <label for="project-tech-stack">
+                                    Technology stack
+                                </label>
+
+                                <input type="text"
+                                       id="project-tech-stack"
+                                       name="technologies"
+                                       maxlength="2000"
+                                       placeholder="Python, Flask, MySQL, HTML, CSS">
+
+                            </div>
+
+                            <!-- ZIP UPLOAD -->
+                            <div class="admin-form-field project-full-width">
+
+                                <label for="project-file">
+                                    Project source ZIP *
+                                </label>
+
+                                <div class="project-upload-box">
+
+                                    <div class="project-upload-symbol" aria-hidden="true">
+
+                                        <svg viewBox="0 0 24 24" fill="none">
+                                            <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10L12 7H18.5A2.5 2.5 0 0 1 21 9.5V18A2 2 0 0 1 19 20H5A2 2 0 0 1 3 18V7.5Z"/>
+                                            <path d="M12 11V17M9.5 13.5L12 11L14.5 13.5"/>
+                                        </svg>
+
+                                    </div>
+
+                                    <div class="project-upload-copy">
+
+                                        <strong>Select a ZIP archive</strong>
+
+                                        <span>
+                                            Compress the complete source folder
+                                            into a ZIP file. Do not include passwords,
+                                            API keys or private credentials.
+                                        </span>
+
+                                    </div>
+
+                                    <input type="file"
+                                           id="project-file"
+                                           name="project_file"
+                                           accept=".zip,application/zip">
+
+                                </div>
+
+                                <p class="project-help-text"
+                                   id="project-file-summary">
+                                    No ZIP file selected.
+                                </p>
+
+                                <p class="project-help-text">
+                                    Maximum upload size: 400 MiB.
+                                    PHP server limits must support this size.
+                                </p>
+
+                            </div>
+
+                            <!-- PUBLICATION STATUS -->
+                            <div class="admin-form-field">
+
+                                <label for="project-status">
+                                    Publication status
+                                </label>
+
+                                <select id="project-status" name="status">
+
+                                    <option value="draft">
+                                        Draft — not listed
+                                    </option>
+
+                                    <option value="published">
+                                        Published — available for discovery
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- FEATURED STATUS -->
+                            <div class="admin-form-field">
+
+                                <label for="project-featured">
+                                    Website placement
+                                </label>
+
+                                <select id="project-featured" name="is_featured">
+
+                                    <option value="0">
+                                        Standard listing
+                                    </option>
+
+                                    <option value="1">
+                                        Feature on website
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <!-- FORM NOTICE -->
+                        <div class="project-form-notice">
+
+                            Publishing makes a project eligible for discovery.
+                            Pricing and checkout configuration are managed
+                            separately from the project catalogue.
+
+                        </div>
+
+                        <!-- FORM ACTIONS -->
+                        <div class="project-form-actions">
+
+                            <button type="button"
+                                    class="admin-secondary-button"
+                                    id="reset-project-form">
+                                Clear form
+                            </button>
+
+                            <button type="submit"
+                                    class="admin-primary-button"
+                                    id="save-project-button">
+                                Upload project
+                            </button>
+
+                        </div>
+
+                        <!-- UPLOAD PROGRESS -->
+                        <div class="project-progress"
+                             id="project-progress"
+                             hidden>
+
+                            <div class="project-progress-track">
+
+                                <div class="project-progress-fill"
+                                     id="project-progress-fill">
+                                </div>
+
+                            </div>
+
+                            <p id="project-progress-label">
+                                Preparing upload…
+                            </p>
+
+                        </div>
+
+                    </form>
+
+                </article>
+
+            </section>
+
+            <!-- PROJECT CATALOGUE -->
+            <section class="admin-section">
+
+                <div class="admin-section-heading">
+
+                    <div>
+                        <span class="admin-section-kicker">
+                            PROJECT LIBRARY
+                        </span>
+
+                        <h2>All projects</h2>
+                    </div>
+
+                    <button type="button"
+                            class="admin-secondary-button"
+                            id="refresh-projects">
+                        Refresh list
+                    </button>
+
+                </div>
+
+                <article class="admin-card project-catalogue-card">
+
+                    <!-- FILTERS -->
+                    <div class="project-filter-bar">
+
+                        <div class="admin-input-wrap project-search-wrap">
+
+                            <svg class="admin-input-icon"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 aria-hidden="true">
+
+                                <circle cx="10.8" cy="10.8" r="6.8"/>
+                                <path d="M16 16L21 21"/>
+
+                            </svg>
+
+                            <input type="search"
+                                   id="project-search"
+                                   placeholder="Search projects..."
+                                   aria-label="Search projects">
+
+                        </div>
+
+                        <select id="filter-domain"
+                                aria-label="Filter by domain">
+
+                            <option value="">All domains</option>
+
+                            <option>Artificial Intelligence &amp; Machine Learning</option>
+                            <option>Data Science &amp; Analytics</option>
+                            <option>Cybersecurity</option>
+                            <option>Web Development</option>
+                            <option>Mobile App Development</option>
+                            <option>Internet of Things</option>
+                            <option>Cloud Computing</option>
+                            <option>Blockchain</option>
+                            <option>Computer Vision</option>
+                            <option>Natural Language Processing</option>
+                            <option>Robotics</option>
+                            <option>Software Engineering</option>
+                            <option>Embedded Systems</option>
+                            <option>Other</option>
+
+                        </select>
+
+                        <select id="filter-type"
+                                aria-label="Filter by project type">
+
+                            <option value="">All types</option>
+                            <option value="mini">Mini projects</option>
+                            <option value="major">Major projects</option>
+
+                        </select>
+
+                        <select id="filter-difficulty"
+                                aria-label="Filter by difficulty">
+
+                            <option value="">All difficulty levels</option>
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+
+                        </select>
+
+                        <select id="filter-status"
+                                aria-label="Filter by status">
+
+                            <option value="">All statuses</option>
+                            <option value="published">Published</option>
+                            <option value="draft">Draft</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- PROJECT TABLE -->
+                    <div class="admin-table-wrap">
+
+                        <table class="admin-table project-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Project</th>
+                                    <th>Classification</th>
+                                    <th>Status</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="project-table-body">
+
+                                <tr>
+
+                                    <td colspan="5">
+
+                                        <div class="admin-empty-state">
+
+                                            <strong>Loading projects</strong>
+
+                                            <p>
+                                                Connecting to the project catalogue.
+                                            </p>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- TABLE FOOTER -->
+                    <div class="project-table-footer">
+
+                        <span id="project-result-count">
+                            Loading catalogue…
+                        </span>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="admin-toast-container"
+     class="admin-toast-container">
+</div>
+
+<!-- PROJECT DETAILS MODAL -->
+<div class="admin-modal-backdrop project-detail-backdrop"
+     id="project-detail-modal">
+
+    <section class="admin-modal project-detail-modal"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="project-detail-title">
+
+        <header class="admin-modal-header">
+
+            <div>
+
+                <span class="admin-section-kicker">
+                    CATALOGUE RECORD
+                </span>
+
+                <h2 class="admin-modal-title"
+                    id="project-detail-title">
+                    Project details
+                </h2>
+
+            </div>
+
+            <button type="button"
+                    class="admin-modal-close"
+                    id="close-project-details"
+                    aria-label="Close project details">
+                &times;
+            </button>
+
+        </header>
+
+        <div class="admin-modal-body">
+
+            <div class="project-detail-grid"
+                 id="project-detail-content">
+            </div>
+
+        </div>
+
+        <footer class="admin-modal-footer">
+
+            <button type="button"
+                    class="admin-secondary-button"
+                    id="close-project-details-footer">
+                Close
+            </button>
+
+        </footer>
+
+    </section>
+
+</div>
+
+</body>
+</html>

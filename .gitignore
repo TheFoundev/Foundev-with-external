@@ -1,0 +1,19 @@
+/vendor/
+
+# Local secret configs (never commit real credentials)
+/backend/config/secrets.local.php
+/backend/config/google-oauth.local.php
+/backend/config/github-oauth.local.php
+/backend/config/ai.local.php
+/backend/config/learning-storage.local.php
+/backend/config/db.php
+/backend/config/github-oauth.php
+/backend/config/google-oauth.php
+/backend/config/cashfree.local.php
+.env
+.env.*
+!.env.example
+ai_service/.env
+ai_service/.venv/
+__pycache__/
+*.pyc

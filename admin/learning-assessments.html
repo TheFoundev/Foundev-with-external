@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F7F4EE">
+    <title>Learning Assessments | Foundev Admin</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/admin-sidebar.css">
+    <link rel="stylesheet" href="css/learning-assessments.css">
+    <script src="js/admin-layout.js" defer></script>
+    <script src="js/learning-assessments.js" defer></script>
+</head>
+<body class="admin-page learning-assessment-admin">
+<div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="admin-sidebar-header"><a href="dashboard.html" class="admin-sidebar-brand"><img src="../assets/images/foundev-logo.png" alt="Foundev"></a><span class="admin-sidebar-label">ADMIN CONSOLE</span></div>
+        <nav class="admin-sidebar-nav" aria-label="Admin navigation">
+            <div class="admin-nav-section"><span class="admin-nav-heading">WORKSPACE</span>
+                <a class="admin-nav-link" href="dashboard.html"><span class="admin-nav-label">Overview</span></a>
+                <a class="admin-nav-link" href="projects.html"><span class="admin-nav-label">Projects</span></a>
+                <a class="admin-nav-link" href="learning-content.html"><span class="admin-nav-label">Learning Content</span></a>
+                <a class="admin-nav-link active" href="learning-assessments.html" aria-current="page"><span class="admin-nav-label">Learning Assessments</span></a>
+            </div>
+        </nav>
+        <div class="admin-sidebar-bottom"><div class="admin-sidebar-help"><span class="admin-help-dot"></span><div><strong>Admin workspace</strong><small>Foundev platform control</small></div></div><button type="button" class="admin-logout-btn" id="admin-logout-btn"><span>Sign out</span></button></div>
+    </aside>
+    <div class="admin-sidebar-backdrop" id="admin-sidebar-backdrop"></div>
+    <div class="admin-main-area">
+        <header class="admin-topbar"><div class="admin-topbar-left"><button type="button" class="admin-sidebar-toggle" id="admin-sidebar-toggle" aria-label="Open navigation" aria-controls="admin-sidebar" aria-expanded="false">☰</button><div class="admin-topbar-meta"><nav class="admin-breadcrumbs"><span>Super Admin</span><span aria-hidden="true">/</span><span>Learning Assessments</span></nav><h1 class="admin-page-title">Learning Assessments</h1></div></div><div class="admin-topbar-right"><div class="admin-topbar-date" id="admin-current-date"></div><div class="admin-user"><div class="admin-user-avatar" id="admin-user-avatar">A</div><div class="admin-user-meta"><span class="admin-user-name" id="admin-user-name">Administrator</span><span class="admin-user-role">Super Admin</span></div></div></div></header>
+        <main class="admin-content assessment-admin-content">
+            <section class="assessment-admin-intro"><p class="admin-eyebrow">EXTERNAL STUDENT LEARNING</p><h2>Assessment controls and review</h2><p>Set timer and attempt rules for published package assessments. Question text and answer keys stay in the package; keys are exposed only to authenticated staff during review.</p></section>
+            <p id="assessment-admin-message" class="assessment-admin-message" role="status" hidden></p>
+            <section class="assessment-admin-section" aria-labelledby="assessment-select-heading"><div class="assessment-admin-section-heading"><div><p class="admin-eyebrow">PACKAGE ASSESSMENTS</p><h2 id="assessment-select-heading">Choose an assessment</h2></div><button type="button" class="admin-button admin-button-secondary" id="refresh-assessments">Refresh</button></div><label for="assessment-select">Published package assessment</label><select id="assessment-select"><option value="">Loading assessments…</option></select><p id="assessment-select-meta" class="assessment-muted"></p></section>
+            <div class="assessment-admin-columns">
+                <section class="assessment-admin-section" aria-labelledby="assessment-settings-heading"><p class="admin-eyebrow">AVAILABILITY AND RULES</p><h2 id="assessment-settings-heading">Assessment settings</h2><form id="assessment-settings-form" class="assessment-settings-form">
+                    <label>Status<select name="status" required><option value="draft">Draft</option><option value="upcoming">Upcoming</option><option value="active">Active</option><option value="in_progress">In progress</option><option value="submitted">Submitted</option><option value="under_review">Under review</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label>
+                    <label>Duration (minutes)<input name="duration_minutes" type="number" min="1" max="480"></label>
+                    <label>Available from<input name="available_from" type="datetime-local"></label>
+                    <label>Deadline<input name="deadline_at" type="datetime-local"></label>
+                    <label>Maximum attempts<input name="max_attempts" type="number" min="3" max="3" value="3" required></label>
+                    <label>Maximum violations<input name="max_violations" type="number" min="1" max="20" value="3" required></label>
+                    <label class="assessment-checkbox"><input name="show_score_on_submit" type="checkbox" checked disabled> Show score and review immediately after submission</label>
+                    <label class="assessment-checkbox"><input name="log_resume_as_violation" type="checkbox"> Count resuming fullscreen as a violation</label>
+                    <button class="admin-button admin-button-primary" type="submit">Save settings</button>
+                </form></section>
+                <section class="assessment-admin-section" aria-labelledby="assessment-attempts-heading"><div class="assessment-admin-section-heading"><div><p class="admin-eyebrow">STUDENT ATTEMPTS</p><h2 id="assessment-attempts-heading">Attempts</h2></div><span id="attempt-count" class="assessment-muted"></span></div><div id="attempt-list" class="assessment-attempt-list"><p class="assessment-muted">Choose an assessment to view attempts.</p></div></section>
+            </div>
+            <section id="attempt-detail" class="assessment-admin-section attempt-detail" aria-labelledby="attempt-detail-heading" hidden><div class="assessment-admin-section-heading"><div><p class="admin-eyebrow">STAFF REVIEW</p><h2 id="attempt-detail-heading">Attempt details</h2></div><button type="button" class="admin-button admin-button-secondary" id="close-attempt-detail">Close</button></div><div id="attempt-detail-content"></div></section>
+        </main>
+    </div>
+</div>
+<div id="admin-toast-container" class="admin-toast-container" aria-live="polite"></div>
+</body>
+</html>

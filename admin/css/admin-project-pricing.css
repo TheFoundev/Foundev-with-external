@@ -1,0 +1,972 @@
+/* =========================================================
+   FOUNDEV — PROJECT PRICING
+   File: admin/css/admin-project-pricing.css
+========================================================= */
+
+/* =========================================================
+   PAGE INTRODUCTION
+========================================================= */
+
+.pricing-welcome-banner {
+    position: relative;
+    overflow: hidden;
+}
+
+.pricing-welcome-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+}
+
+.pricing-welcome-copy h2 {
+    margin: 12px 0;
+}
+
+.pricing-welcome-copy p {
+    max-width: 620px;
+    line-height: 1.75;
+}
+
+.pricing-welcome-decoration {
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   SUMMARY GRID
+========================================================= */
+
+.pricing-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.pricing-summary-grid .admin-stat-card {
+    min-width: 0;
+}
+
+.pricing-summary-grid .admin-stat-value {
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   SECTION HEADINGS
+========================================================= */
+
+.pricing-category-section {
+    margin-top: 30px;
+}
+
+.pricing-section-description {
+    margin: 8px 0 0;
+    color: var(--admin-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   CUSTOMER CATEGORY CARDS
+========================================================= */
+
+.pricing-category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.pricing-category-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.pricing-category-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(177, 119, 77, 0.10);
+    color: var(--admin-copper);
+}
+
+.pricing-category-icon svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pricing-category-card h3 {
+    margin: 2px 0 7px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--admin-ink);
+}
+
+.pricing-category-card p {
+    margin: 0;
+    color: var(--admin-muted);
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.pricing-toolbar-card {
+    padding: 16px 18px;
+    margin-bottom: 16px;
+}
+
+.pricing-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pricing-search {
+    position: relative;
+    flex: 1;
+    max-width: 420px;
+}
+
+.pricing-search svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    width: 17px;
+    height: 17px;
+    transform: translateY(-50%);
+    fill: none;
+    stroke: var(--admin-muted);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    pointer-events: none;
+}
+
+.pricing-search input {
+    width: 100%;
+    min-height: 43px;
+    padding: 0 14px 0 42px;
+}
+
+.pricing-toolbar-filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pricing-toolbar-filters select {
+    min-height: 43px;
+    min-width: 175px;
+    padding: 0 34px 0 12px;
+    border: 1px solid var(--admin-border);
+    border-radius: var(--admin-radius-sm);
+    background: var(--admin-surface);
+    color: var(--admin-ink);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+    transition:
+        border-color var(--admin-duration-normal) var(--admin-ease),
+        box-shadow var(--admin-duration-normal) var(--admin-ease);
+}
+
+.pricing-toolbar-filters select:focus {
+    border-color: var(--admin-copper);
+    box-shadow: 0 0 0 3px rgba(177, 119, 77, 0.10);
+}
+
+
+/* =========================================================
+   PROJECT TABLE
+========================================================= */
+
+.pricing-table-card {
+    overflow: hidden;
+}
+
+.pricing-table-wrap {
+    overflow-x: auto;
+    width: 100%;
+}
+
+.pricing-table {
+    width: 100%;
+    min-width: 1000px;
+    border-collapse: collapse;
+}
+
+.pricing-table th {
+    white-space: nowrap;
+    font-size: 10px;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+}
+
+.pricing-table td {
+    vertical-align: middle;
+}
+
+.pricing-table th,
+.pricing-table td {
+    padding: 15px 14px;
+}
+
+.pricing-table tbody tr {
+    transition: background var(--admin-duration-normal) var(--admin-ease);
+}
+
+.pricing-table tbody tr:hover {
+    background: rgba(177, 119, 77, 0.035);
+}
+
+.pricing-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 18px;
+    border-top: 1px solid var(--admin-border);
+    color: var(--admin-muted);
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   PRICE DISPLAY
+========================================================= */
+
+.pricing-price-cell {
+    min-width: 125px;
+}
+
+.pricing-price-value {
+    display: block;
+    color: var(--admin-ink);
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.pricing-price-subtitle {
+    display: block;
+    margin-top: 4px;
+    color: var(--admin-muted);
+    font-size: 10px;
+}
+
+.pricing-price-empty {
+    color: var(--admin-muted);
+    font-size: 11px;
+}
+
+.pricing-price-disabled {
+    color: var(--admin-muted);
+    text-decoration: line-through;
+}
+
+
+/* =========================================================
+   INDIVIDUAL TEAM PRICE SUMMARY
+========================================================= */
+
+.pricing-team-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 145px;
+}
+
+.pricing-team-summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11px;
+}
+
+.pricing-team-summary-label {
+    color: var(--admin-muted);
+    white-space: nowrap;
+}
+
+.pricing-team-summary-value {
+    color: var(--admin-ink);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.pricing-team-summary-empty {
+    color: var(--admin-muted);
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   CONFIGURATION STATUS
+========================================================= */
+
+.pricing-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pricing-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.pricing-status-complete {
+    color: var(--admin-success);
+    background: rgba(54, 143, 101, 0.09);
+}
+
+.pricing-status-incomplete {
+    color: var(--admin-warning);
+    background: rgba(194, 143, 56, 0.11);
+}
+
+.pricing-status-inactive {
+    color: var(--admin-danger);
+    background: rgba(194, 76, 76, 0.09);
+}
+
+
+/* =========================================================
+   TABLE ACTION BUTTON
+========================================================= */
+
+.pricing-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--admin-border);
+    border-radius: var(--admin-radius-sm);
+    background: #fff;
+    color: var(--admin-ink);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        color var(--admin-duration-normal) var(--admin-ease),
+        background var(--admin-duration-normal) var(--admin-ease),
+        border-color var(--admin-duration-normal) var(--admin-ease);
+}
+
+.pricing-edit-btn:hover {
+    border-color: var(--admin-copper);
+    background: rgba(177, 119, 77, 0.07);
+    color: var(--admin-copper-dark);
+}
+
+.pricing-edit-btn:focus-visible {
+    outline: 2px solid var(--admin-copper);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   INFORMATION NOTE
+========================================================= */
+
+.pricing-information-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    margin-top: 22px;
+}
+
+.pricing-information-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(177, 119, 77, 0.10);
+    color: var(--admin-copper);
+}
+
+.pricing-information-icon svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pricing-information-card strong {
+    display: block;
+    margin: 2px 0 6px;
+    color: var(--admin-ink);
+    font-size: 12px;
+}
+
+.pricing-information-card p {
+    margin: 0;
+    color: var(--admin-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.pricing-modal {
+    width: min(760px, calc(100vw - 32px));
+    max-width: 760px;
+    max-height: min(88vh, 900px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.pricing-modal .admin-modal-header {
+    flex: 0 0 auto;
+}
+
+.pricing-modal .admin-modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.pricing-modal-description {
+    margin: 7px 0 0;
+    color: var(--admin-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   PRICING EDIT SECTIONS
+========================================================= */
+
+.pricing-edit-section {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.pricing-edit-section:first-of-type {
+    padding-top: 8px;
+}
+
+.pricing-edit-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.pricing-edit-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(177, 119, 77, 0.10);
+    color: var(--admin-copper);
+}
+
+.pricing-edit-icon svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pricing-edit-heading h3 {
+    margin: 2px 0 5px;
+    color: var(--admin-ink);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pricing-edit-heading p {
+    margin: 0;
+    color: var(--admin-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   INDIVIDUAL TEAM PRICING
+========================================================= */
+
+.pricing-team-pricing-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pricing-team-tier {
+    padding: 15px;
+    border: 1px solid var(--admin-border);
+    border-radius: var(--admin-radius-sm);
+    background: rgba(247, 244, 238, 0.45);
+}
+
+.pricing-team-tier-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 15px;
+}
+
+.pricing-team-size {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 9px;
+    background: rgba(177, 119, 77, 0.12);
+    color: var(--admin-copper-dark);
+    font-size: 12px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.pricing-team-tier-heading strong {
+    display: block;
+    color: var(--admin-ink);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pricing-team-tier-heading small {
+    display: block;
+    margin-top: 3px;
+    color: var(--admin-muted);
+    font-size: 10px;
+}
+
+.pricing-edit-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 13px;
+}
+
+.pricing-edit-fields .admin-form-field {
+    min-width: 0;
+}
+
+.pricing-edit-fields .admin-form-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--admin-ink);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.pricing-edit-fields input[type="number"],
+.pricing-edit-fields select {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 0 11px;
+    border: 1px solid var(--admin-border);
+    border-radius: var(--admin-radius-sm);
+    background: #fff;
+    color: var(--admin-ink);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition:
+        border-color var(--admin-duration-normal) var(--admin-ease),
+        box-shadow var(--admin-duration-normal) var(--admin-ease);
+}
+
+.pricing-edit-fields input:focus,
+.pricing-edit-fields select:focus {
+    border-color: var(--admin-copper);
+    box-shadow: 0 0 0 3px rgba(177, 119, 77, 0.10);
+}
+
+.pricing-edit-fields input::placeholder {
+    color: #aaa39a;
+}
+
+
+/* =========================================================
+   ACTIVE CHECKBOX
+========================================================= */
+
+.pricing-active-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 0 5px;
+    color: var(--admin-ink);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.pricing-active-control input {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: var(--admin-copper);
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   TEAM PRICING HELP TEXT
+========================================================= */
+
+.pricing-tier-help {
+    margin: 13px 0 0;
+    padding: 11px 13px;
+    border-left: 3px solid var(--admin-copper);
+    border-radius: 0 var(--admin-radius-sm) var(--admin-radius-sm) 0;
+    background: rgba(177, 119, 77, 0.07);
+    color: var(--admin-muted);
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+
+/* =========================================================
+   MODAL NOTICE
+========================================================= */
+
+.pricing-modal-notice {
+    margin-top: 19px;
+    padding: 13px 15px;
+    border: 1px solid var(--admin-border);
+    border-radius: var(--admin-radius-sm);
+    background: rgba(247, 244, 238, 0.65);
+}
+
+.pricing-modal-notice strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--admin-ink);
+    font-size: 11px;
+}
+
+.pricing-modal-notice p {
+    margin: 0;
+    color: var(--admin-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   FORM MESSAGE
+========================================================= */
+
+.pricing-form-message {
+    display: none;
+    margin: 13px 0 0;
+    padding: 10px 12px;
+    border-radius: var(--admin-radius-sm);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.pricing-form-message:not(:empty) {
+    display: block;
+}
+
+.pricing-form-message.error {
+    border: 1px solid rgba(194, 76, 76, 0.20);
+    background: rgba(194, 76, 76, 0.07);
+    color: var(--admin-danger);
+}
+
+.pricing-form-message.success {
+    border: 1px solid rgba(54, 143, 101, 0.20);
+    background: rgba(54, 143, 101, 0.07);
+    color: var(--admin-success);
+}
+
+
+/* =========================================================
+   MODAL FOOTER
+========================================================= */
+
+.pricing-modal .admin-modal-footer {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 22px;
+    border-top: 1px solid var(--admin-border);
+    background: #fff;
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.pricing-toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 16px;
+    border: 1px solid var(--admin-border);
+    border-radius: var(--admin-radius-sm);
+    background: #fff;
+    box-shadow: var(--admin-shadow-card);
+    color: var(--admin-ink);
+    font-size: 12px;
+}
+
+.pricing-toast.success {
+    border-left: 3px solid var(--admin-success);
+}
+
+.pricing-toast.error {
+    border-left: 3px solid var(--admin-danger);
+}
+
+
+/* =========================================================
+   EMPTY STATES
+========================================================= */
+
+.pricing-empty-state {
+    padding: 35px 20px;
+    text-align: center;
+    color: var(--admin-muted);
+}
+
+.pricing-empty-state strong {
+    display: block;
+    margin: 9px 0 5px;
+    color: var(--admin-ink);
+    font-size: 13px;
+}
+
+.pricing-empty-state p {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   BUTTON DISABLED STATE
+========================================================= */
+
+#pricing-save-btn:disabled,
+#pricing-cancel-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .pricing-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pricing-category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pricing-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .pricing-search {
+        max-width: none;
+    }
+
+    .pricing-toolbar-filters {
+        width: 100%;
+    }
+
+    .pricing-toolbar-filters select {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 680px) {
+
+    .pricing-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .pricing-category-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .pricing-category-card {
+        padding: 17px;
+    }
+
+    .pricing-toolbar-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pricing-toolbar-filters select {
+        width: 100%;
+    }
+
+    .pricing-table-card {
+        border-radius: var(--admin-radius-sm);
+    }
+
+    .pricing-information-card {
+        padding: 16px;
+    }
+
+    .pricing-modal {
+        width: calc(100vw - 20px);
+        max-height: 92vh;
+    }
+
+    .pricing-modal .admin-modal-header {
+        padding: 17px;
+    }
+
+    .pricing-modal .admin-modal-body {
+        padding: 16px;
+    }
+
+    .pricing-modal .admin-modal-footer {
+        padding: 13px 16px;
+    }
+
+    .pricing-edit-fields {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .pricing-active-control {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+        min-height: 28px;
+    }
+
+    .pricing-team-tier {
+        padding: 13px;
+    }
+
+    .pricing-team-tier-heading {
+        margin-bottom: 13px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — SMALL MOBILE
+========================================================= */
+
+@media (max-width: 420px) {
+
+    .pricing-summary-grid {
+        gap: 9px;
+    }
+
+    .pricing-summary-grid .admin-stat-card {
+        padding: 13px;
+    }
+
+    .pricing-summary-grid .admin-stat-value {
+        font-size: 22px;
+    }
+
+    .pricing-edit-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .pricing-active-control {
+        grid-column: auto;
+    }
+
+    .pricing-modal .admin-modal-footer {
+        flex-direction: column-reverse;
+    }
+
+    .pricing-modal .admin-modal-footer button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pricing-table tbody tr,
+    .pricing-edit-btn,
+    .pricing-edit-fields input,
+    .pricing-edit-fields select,
+    .pricing-toolbar-filters select {
+        transition: none;
+    }
+}

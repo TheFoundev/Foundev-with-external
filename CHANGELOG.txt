@@ -1,0 +1,452 @@
+Foundev project change log
+=========================
+
+Purpose
+-------
+Record each project file changed or added during work with Codex. Keep this file
+updated alongside future changes.
+
+Initial project scan â€” 2026-11-19
+--------------------------------
+Files added:
+- CHANGELOG.txt â€” created this change log.
+
+Files changed:
+- None. The initial scan did not modify existing project files.
+
+Project directory â€” 2026-11-19
+-------------------------------
+Files added:
+- pages/projects.html â€” added the project directory page and its domain/project containers.
+- css/projects.css â€” added responsive styling for domain and project cards.
+- js/projects.js â€” loads and groups CSV projects, merges published catalogue entries, normalizes domain aliases, and gates external pricing behind login.
+- backend/api/projects.php â€” added a public read-only endpoint for published projects; returns external institution prices only for active, verified user sessions.
+
+Files changed:
+- index.html â€” changed homepage project links to canonical domain slugs.
+- js/main.js â€” kept homepage category highlighting compatible with previous short domain slugs.
+- js/auth.js â€” returns an onboarded student to the directory after login when they chose to view a price, while preserving the existing onboarding redirect.
+
+External student workspace and checkout â€” 2026-11-19
+----------------------------------------------------
+Files added:
+- pages/student-dashboard.html â€” added the external student dashboard for account details and purchase history.
+- pages/checkout.html â€” added project-specific price review and student-confirmed checkout.
+- pages/payment-return.html â€” added the Cashfree return and payment confirmation screen.
+- css/external-student-dashboard.css â€” added responsive external student dashboard styling.
+- css/checkout.css â€” added checkout and payment return styling.
+- js/external-student-dashboard.js â€” loads account and order data, lets students check pending payments, and signs students out.
+- js/checkout.js â€” loads a selected project's active external price and starts Cashfree checkout after student confirmation.
+- js/payment-return.js â€” asks the server to verify returned payments and displays the result.
+- backend/auth/session.php â€” added a safe regular-student session status endpoint.
+- backend/auth/logout.php â€” added server-side logout for regular student sessions.
+- backend/api/external-student-dashboard.php â€” added account-owned external purchase history and project counts.
+- backend/api/create-external-project-order.php â€” creates Cashfree orders from the active external institution price on the server and rejects stale price reviews before creating an order.
+- backend/api/verify-external-project-payment.php â€” verifies Cashfree order, amount, currency, payment, and owner before marking an order paid.
+- backend/migrations/20261119_external_student_project_orders.sql â€” adds durable order and payment records for external student purchases. Applied to the local `foundev_db` database.
+
+Files changed:
+- index.html â€” added authenticated dashboard/logout controls and hid guest account links for signed-in regular students.
+- css/styles.css â€” added authenticated homepage control styles, including mobile logout visibility.
+- js/main.js â€” detects regular student sessions, signs them out, and resumes checkout after onboarding.
+- js/auth.js â€” returns students to an intended project checkout after login; retains the normal onboarding redirect when there is no checkout in progress.
+- pages/choose-path.html â€” resumes an intended checkout after OAuth redirects a new account through path selection.
+- backend/auth/login.php â€” sends onboarded regular students to their dashboard by default.
+- backend/auth/google-callback.php â€” sends returning Google users to their dashboard.
+- backend/auth/github-callback.php â€” sends returning GitHub users to their dashboard.
+- backend/api/projects.php â€” indicates whether a published project has an active external price while still withholding the amount from signed-out visitors.
+- js/projects.js â€” sends signed-out students with a priced project to its checkout after login and adds an explicit continue-to-checkout action for signed-in students.
+- CHANGELOG.txt â€” recorded the external student dashboard and checkout work.
+
+Verification:
+- PHP syntax checks passed for the changed authentication code and new API endpoints.
+- JavaScript syntax checks passed for the changed and new scripts.
+- The external student purchase table was created in the local database. The application database account does not have CREATE permission; the migration was applied with the local database administrator without changing app grants.
+- Local HTTP checks confirmed the session and public catalogue endpoints respond successfully, unauthenticated visitors receive no price amounts, and the dashboard/order endpoints reject signed-out requests with HTTP 401.
+- The configured application database account can query the new purchase table.
+
+Local environment fixes â€” 2026-11-19
+-------------------------------------
+Super admin login:
+- MySQL: created local database users `foundev_app`@`localhost` and `foundev_app`@`127.0.0.1` with the password configured in `backend/config/db.php`, and granted SELECT/INSERT/UPDATE/DELETE/EXECUTE on `foundev_db`. The admin login endpoint had been returning plain-text HTTP 500 responses because this user was missing; the browser then reported "The server returned an invalid response."
+- backend/config/db.php â€” removed a leading blank line before `<?php` so JSON/session headers are always emitted cleanly.
+
+Student email signup:
+- C:\xampp\apache\conf\extra\httpd-xampp.conf â€” added `LoadFile` directives for the PHP cURL DLL dependencies (`libcrypto-3-x64.dll`, `libssl-3-x64.dll`, `libssh2.dll`, `nghttp2.dll`, `brotlicommon.dll`, `brotlidec.dll`) and restarted Apache. PHP cURL was enabled in php.ini but could not load in Apache, so `backend/config/resend.php` returned false and `backend/auth/signup.php` produced the reported 503 error.
+- backend/auth/signup.php â€” removed a leading blank line before `<?php`.
+- backend/config/resend.php â€” removed a leading blank line before `<?php`.
+- Verified `POST /backend/auth/signup.php` now returns HTTP 200 with `{"success":true,"message":"Verification code sent. Check your email."}`; test accounts and verification rows were removed afterward.
+
+Google sign-in/signup:
+- backend/auth/google-login.php â€” rewritten to build Google's OAuth 2.0 authorization URL directly using PHP. Removed the dependency on `vendor/autoload.php` and `Google\Client`, which were missing in the local XAMPP install and caused fatal errors from the signup page.
+- backend/auth/google-callback.php â€” rewritten to exchange the OAuth code with `https://oauth2.googleapis.com/token` using cURL, validate the ID token with Google's `tokeninfo` endpoint (audience, issuer, expiry), and keep the existing account linking/creation/session logic. Removed the missing Composer/Google client dependency and a leading blank line that could break redirects.
+- Verified `/backend/auth/google-login.php` returns a 302 redirect to Google with a CSRF state value, and the callback rejects invalid state with a clean redirect instead of a fatal error.
+- composer.json and composer.lock were left unchanged. The `vendor/` directory is still absent, but Google sign-in no longer requires it.
+
+External student dashboard, account routing, and purchase flow â€” 2026-11-19
+--------------------------------------------------------------------------
+
+Files added:
+- pages/account-type.html â€” provides a shared Login/Signup account-type selection step for external students, institute students, and college administrators.
+- css/account-type.css â€” styles the account-type selection screen.
+- js/account-type.js â€” routes each account type to the correct login or signup destination.
+- pages/my-projects.html â€” provides the external student's purchased and pending project list using the institute student dashboard layout.
+
+Files changed:
+- index.html â€” reduces the homepage account controls to Login and Signup, routes signup CTAs through account selection, and removes redundant footer authentication/dashboard links.
+- js/main.js â€” redirects signed-in regular students from the public homepage to their dashboard.
+- js/auth.js â€” routes successful external student login to the dashboard.
+- backend/auth/login.php â€” uses the external student dashboard as the regular student login destination.
+- backend/auth/google-callback.php â€” routes Google-authenticated students to the dashboard.
+- backend/auth/github-callback.php â€” routes GitHub-authenticated students to the dashboard.
+- pages/choose-path.html â€” keeps checkout intent for the dashboard instead of skipping the dashboard after signup.
+- pages/student-dashboard.html â€” uses the institute student dashboard layout for external students, with overview, Explore Projects, My Projects, account activity, and logout; omits institution and team features.
+- css/external-student-dashboard.css â€” styles the external dashboard and its purchase/activity cards within the shared dashboard layout.
+- js/external-student-dashboard.js â€” loads the external student's account and project history, handles dashboard navigation, checkout continuation, and logout without institute/team features.
+- pages/checkout.html â€” presents an external student project order review and confirmation flow based on the college administrator purchase layout.
+- css/checkout.css â€” styles the purchase review and confirmation layout.
+- js/checkout.js â€” prepares an order after student confirmation and exposes a payment portal integration hook; no provider is called until one is connected.
+- backend/api/create-external-project-order.php â€” securely validates the signed-in account, published project, current external price, currency, and duplicate purchases before recording a pending order.
+- backend/api/projects.php â€” exposes external checkout availability for any supported active external price while withholding price amounts from guests.
+- CHANGELOG.txt â€” records this work and the files changed.
+
+Payment portal integration is intentionally left for the project owner. The checkout dispatches `window.FoundevPayment.startExternalStudentPurchase(order)` when provided, or the `foundev:external-student-payment` event as an integration alternative. Orders remain pending until a payment provider and verified callback are connected.
+
+Project directory account links â€” 2026-11-19
+--------------------------------------------
+- pages/projects.html â€” changed the directory header to use the shared account-type Login and Signup destinations, replacing the direct login link and Get started link.
+- index.html â€” confirmed homepage signup links route through account-type selection (`mode=signup`) so users choose an account type before signup.
+
+UI encoding and authenticated project directory â€” 2026-11-19
+-----------------------------------------------------------
+- index.html â€” replaced malformed UTF-8 arrow, dash, copyright, and decorative glyph text with the intended symbols.
+- pages/checkout.html â€” corrected malformed ellipsis, dash, and close symbols.
+- pages/projects.html â€” refreshed directory CSS/JavaScript asset versions and marked account navigation links for session-aware rendering.
+- js/projects.js â€” hides Login/Signup for authenticated students, shows Dashboard and Log out, provides logout behavior, and routes price login through account-type selection.
+- css/projects.css â€” styles the signed-in directory navigation and hidden account links.
+- CHANGELOG.txt â€” recorded these fixes.
+- pages/projects.html â€” bumped both directory asset versions so browsers reload the corrected header behavior and styles.
+
+External student workspace organization â€” 2026-11-19
+----------------------------------------------------
+Created an `external-users/` structure parallel to `institute-users/` and moved the external student interface, assets, and dedicated APIs into it.
+
+Files moved:
+- pages/student-dashboard.html â†’ external-users/student/dashboard.html â€” external student dashboard.
+- pages/my-projects.html â†’ external-users/student/my-projects.html â€” external student project library.
+- pages/checkout.html â†’ external-users/student/checkout.html â€” external student order review.
+- pages/payment-return.html â†’ external-users/student/payment-return.html â€” external student payment status page.
+- css/external-student-dashboard.css â†’ external-users/assets/css/external-student-dashboard.css â€” external workspace styling.
+- css/checkout.css â†’ external-users/assets/css/checkout.css â€” checkout and payment status styling.
+- js/external-student-dashboard.js â†’ external-users/assets/js/student-dashboard.js â€” dashboard and My Projects behavior.
+- js/checkout.js â†’ external-users/assets/js/checkout.js â€” external student order review behavior.
+- js/payment-return.js â†’ external-users/assets/js/payment-return.js â€” payment status verification behavior.
+- backend/api/external-student-dashboard.php â†’ external-users/api/external-student-dashboard.php â€” authenticated student workspace data API.
+- backend/api/create-external-project-order.php â†’ external-users/api/create-external-project-order.php â€” external student order API.
+- backend/api/verify-external-project-payment.php â†’ external-users/api/verify-external-project-payment.php â€” external student payment verification API.
+
+Files changed:
+- external-users/student/*.html â€” updated links and asset paths for the new folder structure.
+- external-users/assets/js/*.js â€” updated API, login, logout, checkout, and project directory URLs.
+- external-users/api/*.php â€” updated shared backend configuration and payment loader paths.
+- js/projects.js â€” routes project purchases and dashboard links into `external-users/`.
+- js/main.js â€” routes signed-in regular students into the moved dashboard.
+- js/auth.js and backend/auth/login.php â€” use the moved dashboard as the login destination.
+- backend/auth/google-callback.php and backend/auth/github-callback.php â€” route successful sign-ins to the moved dashboard while respecting the app's deployment subdirectory.
+- backend/config/cashfree.local.php â€” points the configured payment return URL to the moved payment status page.
+- CHANGELOG.txt â€” recorded the external workspace organization.
+
+Shared project browsing, account selection, authentication, and database configuration remain in their existing shared locations.
+
+Learning workspace rollback â€” 2026-11-20
+----------------------------------------
+- Removed the external learning workspace pages, scripts, styles, API, sample package, and learning progress migration added on 2026-11-20.
+- Restored external My Projects to its prior purchase-history behavior.
+- Removed the local test entitlement and test catalogue project (ID 6), and dropped the learning-only progress/test-access tables. No paid order was created or altered.
+
+External student learning workspace foundation â€” 2026-11-21
+-----------------------------------------------------------
+Implemented Phase 2 of the external student learning workspace. Package lesson content is sourced from the ZIP, indexed without copying lesson text into SQL, extracted to private storage, and served only through authenticated entitlement-checked APIs. Assessment locking and attempt handling remain Phase 3.
+
+Files added:
+- backend/migrations/20261121_external_learning_workspace.sql â€” adds package index, paid-access timestamps, external learner progress/activity/goals/notes/submissions/certificates, and assessment settings/attempt tables; backfills six-month access for existing paid orders.
+- backend/lib/learning-package.php â€” provides ZIP safety validation, no-manifest/root-wrapper tolerant indexing, private storage path handling, safe extraction, and package index persistence helpers.
+- backend/api/admin/learning-content-index.php â€” super-admin endpoint that privately extracts, indexes, and reports uploaded learning packages.
+- tools/import-project-zips.php â€” CLI single and bulk package importer with per-file reports and `--dry-run` support.
+- storage/.htaccess â€” denies web access to legacy package storage paths.
+- external-users/api/.htaccess â€” preserves package-relative paths for sandboxed lesson assets while routing through the authenticated file endpoint.
+- external-users/api/_learning-common.php â€” shared external student authentication, entitlement, response, and package helpers.
+- external-users/api/my-learning.php â€” returns paid projects, learning progress, next items, activity, skills, goals, and certificates.
+- external-users/api/learning-goal.php â€” reads and saves per-student daily learning goals.
+- external-users/api/learning-notes.php â€” manages per-student notes tied to accessible package items.
+- external-users/api/learning-progress.php â€” records item opens, video position, completion, and daily activity server-side.
+- external-users/api/learning-submissions.php â€” accepts assignment text, links, and limited file submissions into private storage.
+- external-users/api/learning-submission-file.php â€” serves student assignment uploads only to their owner through an authenticated endpoint.
+- external-users/api/learning-workspace.php â€” returns an entitled project's indexed outline, item states, sequential locks, and file list.
+- external-users/api/project-file.php â€” serves indexed package files after checking active purchase, expiry, item unlock, path safety, and protected answer-key status.
+- external-users/student/project-workspace.html â€” adds the external learner's project workspace page.
+- external-users/assets/css/project-workspace.css â€” styles the responsive workspace layout, mobile outline drawer, and file/content views.
+- external-users/assets/js/my-learning.js â€” builds the My Learning tabs, project progress/expiry cards, goal control, calendar, and activity summaries.
+- external-users/assets/js/project-workspace.js â€” renders package files by type and provides outline navigation, progress, notes, assignments, and video resume behavior.
+
+Files changed:
+- backend/api/admin/learning-content-upload.php â€” stores uploaded ZIPs under private storage and enforces configured ZIP limits.
+- backend/api/admin/learning-content-review.php â€” supports legacy and private ZIP paths and manifest-free review reports.
+- backend/api/admin/learning-content-delete.php â€” deletes private package storage safely.
+- admin/js/learning-content.js â€” indexes packages before review and displays skipped-file warnings.
+- external-users/api/external-student-dashboard.php â€” includes purchase access start and expiry timestamps.
+- external-users/api/verify-external-project-payment.php â€” records the verified purchase's six-month learning access window.
+- external-users/assets/css/external-student-dashboard.css â€” adds My Learning dashboard styles using Foundev's existing design system.
+- external-users/assets/js/student-dashboard.js â€” adds the signed-in student's Continue Learning shortcut.
+- external-users/student/dashboard.html â€” adds a Continue Learning card to the external student dashboard.
+- external-users/student/my-projects.html â€” loads the My Learning home while retaining the external student shell.
+- CHANGELOG.txt â€” records this phase and its file list.
+
+Validation performed: PHP lint passed for the affected PHP endpoints and CLI importer; Node syntax checks passed for the affected JavaScript. With PHP's ZIP extension enabled for the CLI process only, the supplied `abstractive-text-summarizer.zip` indexed as 65 files, 6 modules, 18 lessons, 6 assessments, and 60 questions, in the order declared by its manifest. Four extracted Markdown files matched their ZIP source bytes exactly. Synthetic checks passed for manifest-free/root-wrapped packages, mixed file types, protected answer keys, executable-file reporting, ignored OS junk, unsafe traversal rejection, and extracted lesson byte integrity. Database-backed checks could not run because the local MySQL service was unavailable. Apply the 20261119 and 20261121 migrations in chronological order before deploying this phase.
+
+External student account display and local schema setup â€” 2026-11-21
+--------------------------------------------------------------------
+- Applied `20261121_external_learning_workspace.sql` to the local `foundev_db`; the external dashboard had been querying access-window columns that did not yet exist, causing the profile request to fail and leaving the account labels on their loading placeholders.
+- Verified the authenticated dashboard response now returns the account profile and order history.
+- external-users/assets/js/student-dashboard.js â€” replaces indefinite loading labels with an explicit account/workspace load failure state if the dashboard API becomes unavailable.
+- CHANGELOG.txt â€” recorded the diagnosis and local database setup.
+
+Local external learning test project â€” 2026-11-21
+--------------------------------------------------
+Added a separate test entitlement for the requested account and created a draft-only `[TEST] Abstractive Text Summarizer` project using the supplied ZIP. No paid order was created or altered; the pre-existing pending `Test Project` order remains pending.
+
+Files added:
+- backend/migrations/20261121_external_learning_test_access.sql â€” adds a test-access table separate from purchase and payment records.
+- backend/config/learning-storage.local.php â€” ignored local-only private-storage path override for this XAMPP test package.
+
+Files changed:
+- .gitignore â€” excludes the local learning-storage override.
+- backend/lib/learning-package.php â€” supports the ignored local storage override while keeping package files outside the web root.
+- external-users/api/_learning-common.php â€” recognizes explicit test entitlements separately from paid purchases.
+- external-users/api/my-learning.php â€” lists test-entitled projects in My Learning without counting them as purchases.
+- external-users/assets/js/my-learning.js â€” labels test-only access clearly in the project card.
+- CHANGELOG.txt â€” records the local test setup.
+
+Local test data: project ID 7, package ID 2, 65 indexed files, 18 lessons, and 6 assessment documents; access expires 2027-05-21 UTC. The archive and extracted files are in the private temp storage path configured by the ignored local override. API checks confirmed the project appears in My Learning and that an entitled lesson is served through the authenticated file endpoint. The locked assessment mode remains Phase 3 work.
+
+Learning workspace source download and item sequence â€” 2026-11-21
+-----------------------------------------------------------------
+- Added an authenticated Source code download card at the bottom of the workspace's right rail, backed by a separate project resource record and private archive storage.
+- Removed the educational package Files tab/list from the student workspace; lesson-linked package resources continue to resolve through the protected file endpoint.
+- Changed module presentation order to lessons, then assignments, then assessments, while preserving natural/manifest order within each group. Applied the same ordering to the existing test package.
+- Added an explicit Start assessment screen. Assessment question content remains hidden until the student activates Start assessment.
+- Packaged the supplied test project's source tree into a private ZIP (28 files, 100,081 bytes) and linked it to test project ID 7.
+- Verified the workspace API returns the source download URL, no educational file list, and module 1 item order `lesson, lesson, lesson, assignment, assignment, assignment, assessment`.
+- Verified the previously uploaded Markdown assignment exists in private storage as `foundev-student-workspace-prompt.md` (submission 1, 33,482 bytes), status `under_review`. No staff review interface is present yet; staff cannot currently change its review status through the UI.
+
+Files added:
+- backend/migrations/20261121_external_learning_project_resources.sql â€” adds the private project-resource index for downloadable source archives.
+- external-users/api/project-source-code.php â€” streams the source archive only to authenticated students with current project access.
+
+Files changed:
+- backend/lib/learning-package.php â€” groups indexed module items in lesson, assignment, assessment order while retaining manifest module order.
+- external-users/api/learning-workspace.php â€” omits package file listings and returns only the separately registered source-code download resource.
+- external-users/student/project-workspace.html â€” removes the Files tab and adds the bottom-right Source code card.
+- external-users/assets/css/project-workspace.css â€” styles the Source code card, assessment start state, and mobile rail layout.
+- external-users/assets/js/project-workspace.js â€” gates assessment content behind the Start assessment action, removes Files rendering, and binds source download metadata.
+- external-users/assets/js/my-learning.js â€” identifies test-only access clearly.
+- CHANGELOG.txt â€” records this update.
+
+External student locked assessments â€” 2026-11-21
+-------------------------------------------------
+- Added server-timed assessment attempts, idempotent start/resume, answer autosave, server-side objective grading, timeout and violation finalization, technical reports, and a cron-callable stale-attempt finalizer.
+- Added the learner exam interface with desktop fullscreen requirement, question navigator, flagged/unanswered state, 30-second server clock resync, local answer backup, focus/fullscreen policy logging, and a shared lock-release path for terminal results. Browser fullscreen is a deterrent and cannot prevent operating-system or external-device access.
+- Added super-admin assessment configuration, attempt/violation review, subjective grading, and reason-recorded attempt reset controls.
+- Applied the Phase 3 assessment migration locally. Configured all six assessments in test project 7 as active with 20-minute timers, one attempt, three violations, and score visibility. No attempt has been created, so the test learner's attempt remains available.
+- Verified PHP syntax and JavaScript syntax, confirmed the student endpoint rejects unauthenticated requests with HTTP 401, and checked the sample assessment contract: 10 safe questions and 10 server-only answer keys; no grading-key field is present in the safe question payload.
+
+Files added:
+- backend/migrations/20261121_external_assessment_phase3.sql â€” assessment status/settings and staff review schema changes.
+- backend/lib/external-assessment.php â€” private assessment loading, safe question projection, eligibility, grading, finalization, and helper logic.
+- backend/api/admin/learning-assessments.php â€” super-admin settings, attempt review, grading, and reset API.
+- admin/learning-assessments.html â€” staff assessment controls and review page.
+- admin/css/learning-assessments.css â€” responsive staff page styles.
+- admin/js/learning-assessments.js â€” staff assessment settings and attempt review interactions.
+- external-users/api/assessment-session.php â€” authenticated assessment details and idempotent start/resume endpoint.
+- external-users/api/assessment-answer.php â€” authenticated validated answer/flag autosave endpoint.
+- external-users/api/assessment-violation.php â€” policy event logging and violation threshold submission endpoint.
+- external-users/api/assessment-submit.php â€” idempotent server-side final submission endpoint.
+- external-users/api/assessment-technical-report.php â€” attempt-linked technical report endpoint.
+- tools/finalize-external-assessments.php â€” CLI/cron stale attempt finalizer.
+
+Files changed:
+- admin/learning-content.html â€” links to the assessment administration page.
+- admin/learning-assessments.html â€” exposes the existing workflow statuses and allows drafts without a duration.
+- admin/js/learning-assessments.js â€” saves optional draft duration correctly.
+- backend/api/admin/learning-assessments.php â€” validates staff settings and exposes answer keys only on authenticated staff review.
+- external-users/api/assessment-session.php â€” serves safe questions only after start and returns consistent attempt limits.
+- external-users/assets/css/project-workspace.css â€” locked exam presentation and responsive assessment styles.
+- external-users/assets/js/project-workspace.js â€” exam state, timer, autosave, violation handling, and complete lock cleanup.
+- external-users/student/project-workspace.html â€” adds assessment start, exam, confirmation, and blocking overlays.
+- CHANGELOG.txt â€” records Phase 3 files and local test setup.
+
+Assessment interaction hotfix â€” 2026-11-21
+------------------------------------------
+- Fixed a capture-phase window blur handler that treated focus leaving a question control as leaving the exam, causing the fullscreen return blocker on answer clicks. The blur policy now listens only for an actual window blur; document-level fullscreen and visibility events remain monitored.
+- Improved assessment API response parsing so malformed/incomplete HTTP 200 responses produce a clear recovery message instead of the misleading â€œrequest failed (200)â€ text. Start failures still release fullscreen and the exam overlay.
+- Verified the updated student workspace JavaScript parses successfully with Node.js.
+
+Files changed:
+- external-users/assets/js/project-workspace.js â€” corrects blur event handling and reports malformed/incomplete API responses clearly.
+- CHANGELOG.txt â€” records this hotfix.
+
+Assessment submission SQL fix â€” 2026-11-21
+------------------------------------------
+- Fixed the attempt lookup lock clause order (`LIMIT 1 FOR UPDATE`) required by MariaDB. The old ordering caused both answer autosaves and final submission to fail with SQL syntax errors, leaving the browser waiting for confirmation.
+- Confirmed the locked attempt lookup, grading path, and finalizer now execute locally inside a rolled-back transaction. Reset the affected test attempt after recording the technical failure; its saved answers remain on the closed attempt for audit, and the learner can start a fresh attempt.
+- Added a workspace script version query so browsers reload the submit fix after refresh.
+
+Files changed:
+- backend/lib/external-assessment.php â€” fixes MariaDB row-lock query ordering used by answer saves and submission.
+- external-users/student/project-workspace.html â€” cache-busts the updated workspace script.
+- CHANGELOG.txt â€” records the submission fix.
+
+Assessment score and question review - 2026-11-21
+-------------------------------------------------
+Files changed:
+- backend/lib/external-assessment.php - added owner-scoped post-submission question feedback for fully auto-graded objective assessments; includes correct/wrong counts and answer labels only after closure.
+- external-users/api/assessment-submit.php - returns student review data on successful submissions and retries of already closed attempts.
+- external-users/api/assessment-session.php - makes the latest eligible terminal attempt and review available when the student reopens the assessment.
+- external-users/student/project-workspace.html - added a post-submission results view and cache-busted the workspace script.
+- external-users/assets/js/project-workspace.js - displays score, correct/wrong counts, per-question status, submitted answer, and correct answer after submission; permits later review.
+- external-users/assets/css/project-workspace.css - styled the results summary and question review.
+
+Assessment pass rules and Foundev certificates - 2026-11-22
+-----------------------------------------------------------
+Files added:
+- backend/lib/external-learning-certificate.php - calculates final project scores, checks completion, and issues one immutable certificate per student and project.
+- backend/migrations/20261122_assessment_progress_certificates.sql - sets all assessment limits to three, enables immediate score display, and adds certificate score/name/title snapshots.
+- external-users/api/certificate.php - publicly verifies a certificate ID and renders a printable Foundev completion certificate with a QR link.
+
+Files changed:
+- backend/lib/external-assessment.php - added pass/fail attempt summaries and marks passed or exhausted assessment items complete; student review returns choice correctness without answer keys.
+- backend/api/admin/learning-assessments.php - enforces three attempts and score visibility in settings; applies progression and certificate checks after staff grading; recomputes item completion safely after an admin reset.
+- external-users/api/assessment-session.php - reports retry/pass/fail state, final review, and issued certificate for closed attempts; enforces progression when starting attempts.
+- external-users/api/assessment-submit.php - returns score and review on each graded submission, counts three-attempt outcomes, unlocks after pass/exhaustion, and triggers certificate issuance.
+- external-users/api/learning-progress.php - checks certificate eligibility when a non-assessment learning item is completed.
+- external-users/api/my-learning.php - returns certificate score and snapshot details for the Certificates tab.
+- external-users/student/project-workspace.html - cache-busts the updated workspace CSS and JavaScript.
+- external-users/student/my-projects.html - cache-busts certificate dashboard assets.
+- external-users/assets/js/project-workspace.js - shows immediate per-question results without answer keys, provides retry prompts, and reflects assessment progression/certificates.
+- external-users/assets/css/project-workspace.css - improved assessment, answer selection, and result-review presentation.
+- external-users/assets/js/my-learning.js - adds certificate final scores and view/download links.
+- external-users/assets/css/external-student-dashboard.css - improves certificate list layout and mobile presentation.
+- CHANGELOG.txt - recorded this change set.
+
+- Assessment rule details: an assessment passes only above 50%; after three graded attempts without a pass it is marked failed and counts as 0% in the project assessment average. A passed assessment contributes its best passing attempt score.
+- Certificate print/download opens the student certificate page; the browser print dialog can save it as PDF. Its QR points to the public Foundev certificate verification page.
+Local migration applied to foundev_db. All six configured assessments now allow three attempts and show results. PHP lint and JavaScript syntax checks passed; authenticated browser flow and PDF/QR scanning were not exercised.
+
+Assessment submission recovery and student experience - 2026-11-22
+-------------------------------------------------------------------
+Files changed:
+- external-users/assets/js/project-workspace.js - added bounded idempotent submission retries, prevents duplicate finalization, blocks submit while answer autosaves are failing, and shows actionable connection status. Reworked the assessment introduction and results review hierarchy.
+- external-users/assets/css/project-workspace.css - redesigned the fullscreen assessment shell, progress navigation, question controls, start rules, responsive layouts, and results review using the existing Foundev palette.
+- external-users/student/project-workspace.html - rebuilt assessment header, progress sidebar, save status, navigation controls, and footer structure; refreshed assessment asset versions.
+- CHANGELOG.txt - recorded this recovery and UI update.
+
+Diagnostic note: the most recent local project 7 attempt (ID 3) is already submitted with a 50% score and 10 saved answers; its server-side review builds as 5 correct and 5 incorrect. No new submission error is present in the local Apache log. The attempt and saved answers were preserved.
+
+Assessment submit confirmation fix - 2026-11-22
+----------------------------------------------
+Files changed:
+- backend/lib/external-assessment.php - included the assessment attempt limit in the locked attempt lookup, which is used by submission, answer saves, and violations.
+- external-users/api/assessment-submit.php - lets authenticated owners safely repeat confirmation requests for their already-finalized attempt without hitting the active-submit rate limit; rate limits remain for unknown and in-progress attempts.
+- CHANGELOG.txt - recorded the submit fix and diagnosis.
+
+Diagnosis: local access logs showed HTTP 429 after the assessment had already been committed, because the submit limiter ran before checking whether the attempt was terminal. The local project 7 attempt 4 remains submitted at 50% with 10 saved answers; it is the third active attempt, is marked failed under the greater-than-50% pass rule, and module 1 has 7/7 learning items completed. No attempt or answer data was reset.
+
+Learning workspace polish and navigation fixes - 2026-11-21
+-----------------------------------------------------------
+Files changed:
+- external-users/assets/js/project-workspace.js - replaced corrupted status/progress text, guarded against stale URL item selection after lesson completion, navigates to the next unlocked incomplete item after marking a lesson complete, prevents the next-item action from skipping an item.
+- external-users/assets/css/project-workspace.css - standardized learning and assessment button dimensions, states, focus treatment, and confirmation dialog styling for desktop and mobile.
+- external-users/student/project-workspace.html - repaired corrupted workspace labels and replaced unreadable feedback glyphs with clear text labels.
+- external-users/student/my-projects.html - repaired corrupted loading and footer text.
+- external-users/api/assessment-session.php - supplies safe metadata defaults in the student attempt payload so warning output cannot corrupt an otherwise successful JSON response.
+- external-users/api/assessment-submit.php - supplies a safe attempt limit default when preparing progress for an already-finalized attempt.
+- CHANGELOG.txt - recorded these workspace and assessment repairs.
+
+Validation: PHP lint passed for both changed API endpoints and Node syntax check passed for the workspace script. No authenticated browser session was available for an end-to-end retry or navigation test. Existing attempts and answers were preserved.
+Assessment retry recovery, certificate redesign, and package review compatibility - 2026-11-21
+-----------------------------------------------------------------------------------------------
+Files changed:
+- external-users/assets/js/project-workspace.js - keeps the previous assessment review visible until a retry attempt starts, restores retry controls and reports failures in place, and routes terminal responses back to assessment details instead of leaving a blank screen.
+- external-users/student/project-workspace.html - refreshed workspace script and style cache keys so students receive the retry and current workspace assets.
+- external-users/api/certificate.php - redesigned the certificate as a print-ready Foundev achievement document with a verification QR, certificate ID, score seal, improved typography, and explicit PDF download guidance; disables browser and proxy caching so the updated template is served immediately.
+- backend/api/admin/learning-content-review.php - added a bounded PHP ZIP reader fallback for runtimes without ZipArchive, preserving entry count, per-file and total read limits, safe path checks, supported compression checks, and CRC validation.
+- CHANGELOG.txt - recorded this recovery and certificate update.
+
+Validation: PHP lint passed for the review and certificate endpoints; JavaScript syntax check passed. The fallback ZIP reader successfully read the manifest and lesson from the actual stored learning package using the local PHP runtime with ext-zip disabled. No authenticated browser test was performed; existing assessment attempts and certificate records were left intact.
+Certificate logo refinement and driver-drowsiness test project - 2026-11-21
+----------------------------------------------------------------------------
+Files changed:
+- external-users/api/certificate.php - replaced the lettermark with the existing Foundev logo, simplified the certificate layout, and aligned the paper color with the logo asset for a clean, professional print design.
+- CHANGELOG.txt - recorded the certificate refinement and test content provisioning.
+
+Local test content provisioned for the existing external learner account (user ID 1), without creating an order or payment:
+- project_catalogue ID 9 - [TEST] Cockpit: Driver Drowsiness Detection.
+- learning_content_packages ID 4 - published and indexed 74 curriculum files from the provided AI-ML Edu folder; protected all answer-key/solution files; configured seven active 20-minute assessments with three attempts each.
+- learning_project_resources - registered the separate source-code ZIP made from the provided Artificial Intelligence & Machine Learning project folder.
+- external_student_learning_test_access - granted this learner six months of test access to project 9.
+- Private files added: private://learning-content-packages/driver-drowsiness-learning-6bb52ca4bd1b4c718bb1e7ccbacf80af.zip; private://learning-source-code/driver-drowsiness-source-6a172c1a6e5149b1a3f6a18ad081dde9.zip; extracted curriculum at private://learning-content-extracted/project-9/package-4/files.
+
+Validation: confirmed the real logo file is used by the certificate, PHP syntax passed, verified all referenced curriculum files and JSON documents, read the generated educational ZIP with the PHP fallback reader, loaded all seven assessments and 70 questions from the extracted package, and confirmed project/package/access/source-resource rows, seven active assessment settings, and protected answer-key files in the database.
+Consistent project discovery for public and external student browsing - 2026-11-21
+-----------------------------------------------------------------------------------
+Files changed:
+- index.html - replaced the homepage domain-button strip with a direct catalogue search form that carries the search phrase into the public project directory.
+- css/styles.css - added responsive styling for the homepage search form.
+- pages/projects.html - rebuilt the public project directory around full-text search, domain/experience filters, sort controls, result counts, and clear-filter behavior.
+- css/projects.css - added the search-first catalogue layout, responsive filter controls, and refined project cards.
+- js/projects.js - added weighted search across project title, description, domain, and technologies; domain and experience filtering; best-match/title/difficulty sorting; URL-persisted filter state; Ctrl/Cmd+K focus; and configurable API, CSV, login, and checkout paths for both browsing contexts.
+- external-users/student/explore-projects.html - added a student Explore Projects page inside the existing fixed-sidebar workspace layout.
+- external-users/assets/css/external-explore-projects.css - styled the student catalogue to match the workspace palette while retaining the shared catalogue structure.
+- external-users/student/dashboard.html - routed Explore Projects navigation and dashboard actions to the sidebar-based student catalogue and refreshed the dashboard script URL.
+- external-users/student/my-projects.html - routed Explore Projects actions to the sidebar-based catalogue and refreshed the learning scripts.
+- external-users/student/checkout.html - routed the back-to-projects link to the student catalogue and refreshed the checkout script URL.
+- external-users/student/payment-return.html - routed browse-projects actions back to the student catalogue.
+- external-users/assets/js/student-dashboard.js - routed generated Explore Projects links to the student catalogue.
+- external-users/assets/js/my-learning.js - routed project-library Explore Projects links to the student catalogue.
+- external-users/assets/js/checkout.js - routed the checkout fallback link to the student catalogue.
+- CHANGELOG.txt - recorded this project discovery update.
+
+Validation: Node syntax checks passed for the project browser and the external student scripts. No authenticated or visual browser walkthrough was performed.
+External student project catalogue restored in the existing workspace - 2026-11-22
+--------------------------------------------------------------------------------
+Files changed:
+- external-users/student/my-projects.html - added the shared catalogue assets, dataset endpoints, in-page view navigation, and Explore Projects routing to the existing workspace page.
+- external-users/assets/js/my-learning.js - kept the learning library in its own view and added an Explore Projects view with search, filters, sorting, and project results.
+- external-users/assets/js/workspace-project-nav.js - added in-page switching between My Projects and Explore Projects, including active navigation state and browser history support.
+- external-users/assets/css/external-explore-projects.css - applied the existing Foundev catalogue styling inside the workspace and preserved the mobile sidebar layout.
+- external-users/student/explore-projects.html - converted the standalone catalogue page into a compatibility redirect to the in-workspace Explore Projects view.
+- external-users/student/dashboard.html - routed the Explore Projects navigation and actions to the in-workspace catalogue and refreshed its dashboard script cache key.
+- external-users/student/checkout.html - routed the back-to-projects action to Explore Projects in the student workspace.
+- external-users/student/payment-return.html - routed the browse-projects action to the in-workspace catalogue.
+- external-users/assets/js/student-dashboard.js - routed generated Explore Projects actions to the in-workspace catalogue.
+- external-users/assets/js/my-learning.js - routed generated Explore Projects actions to the in-workspace catalogue and refreshed its cache key.
+- external-users/assets/js/checkout.js - routed the checkout fallback to the in-workspace catalogue.
+- CHANGELOG.txt - recorded this restoration.
+
+Project catalogue source: Foundev-projects.csv contains 219 project rows; the shared browser uses that CSV as the full catalogue and merges published database catalogue fields when available. No project source file was modified.
+
+Validation: JavaScript syntax checks passed for the changed scripts; CSV parsing reported 219 data rows. No authenticated browser walkthrough was performed.
+Foundev platform overview presentation - 2026-11-23
+---------------------------------------------------
+Files added:
+- Foundev-Platform-Overview.pptx - created a 16-slide, Foundev-branded overview covering platform purpose, user roles, project discovery, student workspace, learning packages, project workspace, module progression, assessments, progress support, certificates and QR verification, content administration, access safeguards, and an illustrative learner journey. Includes the founders Mohammed Fauzan Ahmed and Mohammed Abdul Aziz, plus speaker notes for every slide. Excludes pricing and financial topics.
+- CHANGELOG.txt - recorded the presentation artifact.
+
+Validation: Open XML SDK validation passed with zero schema errors; all 16 slides and 16 speaker-note parts are present and parseable. Checked slide and note text for financial-topic terms; none were found. PowerPoint visual rendering was not available in this session.
+Foundev platform overview presentation refined - 2026-11-23
+----------------------------------------------------------
+Files changed:
+- Foundev-Platform-Overview.pptx - refined the presentation to 10 slides total, including cover and closing. Reorganized the material into a concise journey covering Foundev and its roles, project discovery, login-gated learning content, project workspace, assessments and progression, learner support, certificates, administration, and safeguards. Made the access requirement explicit: students must log in through a browser to view learning content. Clarified that students should email the Foundev team to request project source code. Retained Foundev branding, both founders, and speaker notes on all slides; omitted financial topics.
+- CHANGELOG.txt - recorded this refinement.
+
+Validation: Open XML SDK validation passed with zero schema errors; confirmed 10 slides and 10 speaker-note parts. Checked the presentation text for login-gated content, source-code email instructions, both founder names, and absence of financial-topic terms. PowerPoint visual rendering was unavailable in this session.

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Foundev — Learn. Build. Launch.</title>
+
+    <meta
+        name="description"
+        content="Learn by building real projects. Develop technical skills, create products, and turn your ideas into something real with Foundev."
+    >
+
+    <meta name="theme-color" content="#F7F4EE">
+
+    <link rel="stylesheet" href="css/styles.css?v=project-discovery-20261121">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-inner">
+
+            <a href="#home" class="brand" aria-label="Foundev home">
+                <img
+                    src="assets/images/foundev-logo.png"
+                    alt="Foundev"
+                    class="brand-logo"
+                >
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="#projects">Explore</a>
+                <a href="#journey">How it works</a>
+                <a href="#about">About</a>
+                <a href="#colleges">For colleges</a>
+            </nav>
+
+            
+<div class="header-buttons">
+    <a href="pages/account-type.html?mode=login" class="login-link" data-public-auth>
+        Log in
+    </a>
+
+    <a href="pages/account-type.html?mode=signup" class="join-button" data-public-auth>
+        Sign up
+        <span aria-hidden="true">↗</span>
+    </a>
+</div>
+
+
+        </div>
+    </header>
+
+    <main id="home">
+
+        <!-- Hero -->
+        <section class="welcome-section">
+            <div class="welcome-meta">
+                <span class="eyebrow">A PLACE FOR PEOPLE WHO BUILD</span>
+                <span class="edition-label">LEARN. BUILD. LAUNCH.</span>
+            </div>
+
+            <div class="welcome-content">
+                <p class="welcome-greeting">Hey, welcome to Foundev.</p>
+
+                <h1>
+                    You've got an idea.
+                    <span>Let's make it real.</span>
+                </h1>
+
+                <p class="welcome-description">
+                    Learn the skills. Build real projects. Get help when
+                    you're stuck. Turn what starts as an idea into something
+                    people can actually use.
+                </p>
+
+                <div class="welcome-actions">
+                    <a href="#projects" class="primary-button">
+                        Find your first project
+                        <span aria-hidden="true">↗</span>
+                    </a>
+
+                    <a href="#journey" class="secondary-link">
+                        See how it works
+                        <span aria-hidden="true">↓</span>
+                    </a>
+                </div>
+
+                <p class="welcome-note">
+                    <span class="note-mark" aria-hidden="true">✳</span>
+                    Built for curious minds, not just experienced developers.
+                </p>
+            </div>
+
+            <div class="welcome-footer">
+                <span>LEARN BY DOING</span>
+                <span class="footer-separator">/</span>
+                <span>BUILD WITH PURPOSE</span>
+                <span class="footer-separator">/</span>
+                <span>MAKE IT YOURS</span>
+                <span class="footer-separator">/</span>
+                <span>TAKE IT FURTHER</span>
+            </div>
+        </section>
+
+        <!-- Project Explorer -->
+        <section class="project-section" id="projects">
+            <div class="section-heading">
+                <div class="section-heading-copy">
+                    <span class="section-kicker">01 / THE PROJECT EXPLORER</span>
+
+                    <h2>
+                        Less watching.
+                        <span>More making.</span>
+                    </h2>
+
+                    <p>
+                        Choose a direction, find a project, and learn by
+                        working through the actual process of building software.
+                    </p>
+                </div>
+
+                <a href="pages/projects.html" class="all-projects-link">
+                    Browse all projects
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+            <form class="project-discovery-search" action="pages/projects.html" method="get" role="search">
+                <label for="homepage-project-search">Search the full project catalogue</label>
+                <div class="project-discovery-search-field">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+                    <input id="homepage-project-search" name="q" type="search" placeholder="Try a skill, technology, or project idea" autocomplete="off">
+                    <button type="submit">Search projects <span aria-hidden="true">↗</span></button>
+                </div>
+                <p>Search across project names, technologies, skills, and domains. No account required.</p>
+            </form>
+
+            <div class="project-grid">
+
+                <!-- Web Development -->
+                <article class="project-card featured-project" id="web-projects">
+                    <a
+                        href="pages/projects.html?domain=web-development"
+                        class="project-art project-art-web"
+                        aria-label="Explore web development projects"
+                    >
+                        <div class="art-window">
+                            <div class="art-window-header">
+                                <div class="art-dots" aria-hidden="true">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                                <span>your-first-project.html</span>
+                            </div>
+
+                            <div class="art-code">
+                                <p>
+                                    <span class="code-purple">const</span>
+                                    idea =
+                                    <span class="code-orange">"something useful"</span>;
+                                </p>
+
+                                <p>
+                                    <span class="code-purple">function</span>
+                                    <span class="code-yellow">build</span>() {
+                                </p>
+
+                                <p class="code-indent">
+                                    <span class="code-purple">return</span> idea;
+                                </p>
+
+                                <p>}</p>
+                            </div>
+
+                            <div class="art-status">
+                                <span class="status-dot"></span>
+                                SOMETHING IS TAKING SHAPE
+                            </div>
+                        </div>
+
+                        <span class="art-number">PROJECT TYPE / 01</span>
+                    </a>
+
+                    <div class="project-card-content">
+                        <div class="project-card-meta">
+                            <span>WEB DEVELOPMENT</span>
+                            <span>01</span>
+                        </div>
+
+                        <h3>
+                            <a href="pages/projects.html?domain=web-development">
+                                Make something for the web.
+                            </a>
+                        </h3>
+
+                        <p>
+                            Start with the interface, connect a backend,
+                            work with a database, and turn your idea into
+                            a working application.
+                        </p>
+
+                        <div class="technology-list">
+                            <span>HTML &amp; CSS</span>
+                            <span>JavaScript</span>
+                            <span>PHP / APIs</span>
+                        </div>
+
+                        <a
+                            href="pages/projects.html?domain=web-development"
+                            class="card-bottom-link"
+                        >
+                            Explore web projects <span>→</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Artificial Intelligence -->
+                <article class="project-card" id="ai-projects">
+                    <a
+                        href="pages/projects.html?domain=ai-ml"
+                        class="project-art project-art-ai"
+                        aria-label="Explore AI projects"
+                    >
+                        <div class="ai-art-content">
+                            <span class="ai-art-label">A LITTLE INTELLIGENCE</span>
+
+                            <div class="ai-art-symbol">
+                                <span class="ai-symbol-line"></span>
+                                <span class="ai-symbol-center">AI</span>
+                                <span class="ai-symbol-line"></span>
+                            </div>
+
+                            <span class="ai-art-caption">
+                                IDEA IN / INSIGHT OUT
+                            </span>
+                        </div>
+
+                        <span class="art-number">PROJECT TYPE / 02</span>
+                    </a>
+
+                    <div class="project-card-content">
+                        <div class="project-card-meta">
+                            <span>AI &amp; MACHINE LEARNING</span>
+                            <span>02</span>
+                        </div>
+
+                        <h3>
+                            <a href="pages/projects.html?domain=ai-ml">
+                                Build something intelligent.
+                            </a>
+                        </h3>
+
+                        <p>
+                            Explore machine learning, AI APIs, image processing,
+                            and applications that solve real problems.
+                        </p>
+
+                        <div class="technology-list">
+                            <span>Python</span>
+                            <span>AI APIs</span>
+                            <span>ML</span>
+                        </div>
+
+                        <a
+                            href="pages/projects.html?domain=ai-ml"
+                            class="card-bottom-link"
+                        >
+                            Explore AI projects <span>→</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Data Science -->
+                <article class="project-card" id="data-projects">
+                    <a
+                        href="pages/projects.html?domain=data-science"
+                        class="project-art project-art-data"
+                        aria-label="Explore data science projects"
+                    >
+                        <div class="data-art-content">
+                            <span class="data-art-label">
+                                EVERY DATASET HAS A STORY
+                            </span>
+
+                            <div class="data-art-chart" aria-hidden="true">
+                                <span style="--bar-height: 35%"></span>
+                                <span style="--bar-height: 60%"></span>
+                                <span style="--bar-height: 44%"></span>
+                                <span style="--bar-height: 78%"></span>
+                                <span style="--bar-height: 55%"></span>
+                                <span style="--bar-height: 92%"></span>
+                                <span style="--bar-height: 72%"></span>
+                            </div>
+
+                            <span class="data-art-caption">
+                                COLLECT. EXPLORE. UNDERSTAND.
+                            </span>
+                        </div>
+
+                        <span class="art-number">PROJECT TYPE / 03</span>
+                    </a>
+
+                    <div class="project-card-content">
+                        <div class="project-card-meta">
+                            <span>DATA SCIENCE</span>
+                            <span>03</span>
+                        </div>
+
+                        <h3>
+                            <a href="pages/projects.html?domain=data-science">
+                                Find the story in the data.
+                            </a>
+                        </h3>
+
+                        <p>
+                            Work with real datasets, uncover patterns,
+                            build visualisations, and communicate what
+                            the numbers mean.
+                        </p>
+
+                        <div class="technology-list">
+                            <span>Python</span>
+                            <span>SQL</span>
+                            <span>Visualisation</span>
+                        </div>
+
+                        <a
+                            href="pages/projects.html?domain=data-science"
+                            class="card-bottom-link"
+                        >
+                            Explore data projects <span>→</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Mobile Development -->
+                <article class="project-card" id="mobile-projects">
+                    <a
+                        href="pages/projects.html?domain=mobile-app-development"
+                        class="project-art project-art-mobile"
+                        aria-label="Explore mobile app projects"
+                    >
+                        <div class="mobile-art-content">
+                            <div class="mobile-art-phone">
+                                <div class="mobile-art-speaker"></div>
+
+                                <div class="mobile-art-screen">
+                                    <span class="mobile-art-greeting">
+                                        Your next idea.
+                                    </span>
+
+                                    <div class="mobile-art-tile">
+                                        <span>01</span>
+                                        <span>Discover</span>
+                                    </div>
+
+                                    <div class="mobile-art-tile">
+                                        <span>02</span>
+                                        <span>Create</span>
+                                    </div>
+
+                                    <div class="mobile-art-tile">
+                                        <span>03</span>
+                                        <span>Launch</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <span class="mobile-art-caption">MADE TO BE USED</span>
+                        </div>
+
+                        <span class="art-number">PROJECT TYPE / 04</span>
+                    </a>
+
+                    <div class="project-card-content">
+                        <div class="project-card-meta">
+                            <span>MOBILE DEVELOPMENT</span>
+                            <span>04</span>
+                        </div>
+
+                        <h3>
+                            <a href="pages/projects.html?domain=mobile-app-development">
+                                Create an app people can use.
+                            </a>
+                        </h3>
+
+                        <p>
+                            Design mobile experiences, connect APIs,
+                            manage data, and learn how applications work
+                            beyond the screen.
+                        </p>
+
+                        <div class="technology-list">
+                            <span>App Design</span>
+                            <span>APIs</span>
+                            <span>Databases</span>
+                        </div>
+
+                        <a
+                            href="pages/projects.html?domain=mobile-app-development"
+                            class="card-bottom-link"
+                        >
+                            Explore mobile projects <span>→</span>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="project-directory-footer">
+                <p>Got a different interest? There's more to explore.</p>
+
+                <a href="pages/projects.html" class="primary-button">
+                    Open the project directory
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Learning Journey -->
+        <section class="journey-section" id="journey">
+            <div class="journey-header">
+                <span class="section-kicker">02 / YOUR JOURNEY</span>
+
+                <h2>
+                    From "what if?"
+                    <span>to "look what I made."</span>
+                </h2>
+
+                <p>
+                    You don't have to know everything before you begin.
+                    You just need a starting point and the willingness
+                    to work through it.
+                </p>
+            </div>
+
+            <div class="journey-steps">
+
+                <article class="journey-step">
+                    <span class="journey-step-number">01</span>
+
+                    <div class="journey-step-body">
+                        <span class="journey-step-label">FIND YOUR DIRECTION</span>
+                        <h3>Start with curiosity.</h3>
+
+                        <p>
+                            Choose an idea, technology, or problem that
+                            makes you want to learn more.
+                        </p>
+                    </div>
+
+                    <span class="journey-step-arrow" aria-hidden="true">↘</span>
+                </article>
+
+                <article class="journey-step">
+                    <span class="journey-step-number">02</span>
+
+                    <div class="journey-step-body">
+                        <span class="journey-step-label">LEARN BY BUILDING</span>
+                        <h3>Work through the hard parts.</h3>
+
+                        <p>
+                            Follow project milestones, write code, debug
+                            problems, and ask for guidance when you need it.
+                        </p>
+                    </div>
+
+                    <span class="journey-step-arrow" aria-hidden="true">↘</span>
+                </article>
+
+                <article class="journey-step">
+                    <span class="journey-step-number">03</span>
+
+                    <div class="journey-step-body">
+                        <span class="journey-step-label">MAKE IT YOURS</span>
+                        <h3>Build something you understand.</h3>
+
+                        <p>
+                            Test your work, improve your solution, document
+                            what you've learned, and make the project your own.
+                        </p>
+                    </div>
+
+                    <span class="journey-step-arrow" aria-hidden="true">↘</span>
+                </article>
+
+                <article class="journey-step">
+                    <span class="journey-step-number">04</span>
+
+                    <div class="journey-step-body">
+                        <span class="journey-step-label">TAKE IT FURTHER</span>
+                        <h3>Show it to the world.</h3>
+
+                        <p>
+                            Share your work, develop your portfolio, explore
+                            new opportunities, or take your idea towards a
+                            real product.
+                        </p>
+                    </div>
+
+                    <span class="journey-step-arrow" aria-hidden="true">↗</span>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- AI Mentor -->
+        <section class="mentor-section" id="mentor">
+            <div class="mentor-heading">
+                <span class="section-kicker">03 / A DIFFERENT WAY TO LEARN</span>
+
+                <h2>
+                    Don't just get the answer.
+                    <span>Understand why it works.</span>
+                </h2>
+
+                <p>
+                    AI can do more than generate code. It can help you
+                    understand problems, think through solutions, and become
+                    more confident building on your own.
+                </p>
+
+                <a href="pages/projects.html" class="text-link">
+                    Discover project-based learning
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+            <div class="mentor-principles">
+
+                <article class="mentor-principle">
+                    <span>01</span>
+                    <div>
+                        <h3>Break it down</h3>
+                        <p>Turn a difficult problem into manageable tasks.</p>
+                    </div>
+                </article>
+
+                <article class="mentor-principle">
+                    <span>02</span>
+                    <div>
+                        <h3>Understand the code</h3>
+                        <p>Learn the reasoning behind the implementation.</p>
+                    </div>
+                </article>
+
+                <article class="mentor-principle">
+                    <span>03</span>
+                    <div>
+                        <h3>Build independently</h3>
+                        <p>Develop the skills to solve the next problem yourself.</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="about-section" id="about">
+            <div class="about-meta">
+                <span class="section-kicker">04 / WHY FOUNDEV EXISTS</span>
+                <span class="about-aside">LEARN. BUILD. LAUNCH.</span>
+            </div>
+
+            <div class="about-content">
+                <h2>
+                    The goal isn't to finish a tutorial.
+                    <span>It's to become someone who can build.</span>
+                </h2>
+
+                <div class="about-copy">
+                    <p>
+                        There's a difference between knowing a technology
+                        and knowing how to use it to solve a problem.
+                        Foundev is being built around that difference.
+                    </p>
+
+                    <p>
+                        We want students and aspiring developers to develop
+                        real skills, create meaningful work, and discover
+                        what they can do when they move from learning about
+                        technology to actually building with it.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- For Colleges -->
+        <section class="college-section" id="colleges">
+            <div class="college-content">
+                <span class="section-kicker">05 / FOR COLLEGES &amp; UNIVERSITIES</span>
+
+                <h2>
+                    Make practical learning
+                    <span>part of the experience.</span>
+                </h2>
+
+                <p>
+                    Foundev aims to help educational institutions bring
+                    guided projects, structured development, and practical
+                    skill-building into the student learning experience.
+                </p>
+
+                <a href="pages/institute-partnership.html" class="text-link">
+                    Explore institutional partnerships
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+            <div class="college-side-note">
+                <span>LEARN IN CLASS.</span>
+                <span>BUILD BEYOND IT.</span>
+            </div>
+        </section>
+
+        <!-- Final Call to Action -->
+        <section class="closing-section">
+            <span class="closing-kicker">YOUR NEXT CHAPTER STARTS HERE</span>
+
+            <h2>
+                So, what are
+                <span>we building?</span>
+            </h2>
+
+            <p>
+                Your first project doesn't have to change the world.
+                It just has to teach you something and get you started.
+            </p>
+
+            <a href="pages/account-type.html?mode=signup" class="closing-button">
+                Let's get building
+                <span aria-hidden="true">↗</span>
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-main">
+
+            <div class="footer-brand">
+                <a href="#home" class="brand" aria-label="Foundev home">
+                    <img
+                        src="assets/images/foundev-logo.png"
+                        alt="Foundev"
+                        class="brand-logo"
+                    >
+                </a>
+
+                <p>
+                    A home for student builders.
+                    Learn by building. Create with purpose.
+                </p>
+
+                <span class="footer-tagline">LEARN. BUILD. LAUNCH.</span>
+            </div>
+
+            <nav class="footer-column" aria-label="Explore">
+                <h3>EXPLORE</h3>
+                <a href="#projects">Projects</a>
+                <a href="#journey">How it works</a>
+                <a href="#mentor">AI mentor</a>
+                <a href="#about">About Foundev</a>
+            </nav>
+
+            <nav class="footer-column" aria-label="Get started">
+                <h3>GET STARTED</h3>
+                <a href="pages/projects.html">Project directory</a>
+            </nav>
+
+            <nav class="footer-column" aria-label="Partnerships">
+                <h3>PARTNER WITH US</h3>
+                <a href="pages/institute-partnership.html">For colleges</a>
+                <a href="pages/contact.html">Contact</a>
+            </nav>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                © <span id="current-year">2026</span> Foundev.
+                All rights reserved.
+            </p>
+
+            <a href="#home">Back to the beginning ↑</a>
+        </div>
+    </footer>
+
+</body>
+</html>

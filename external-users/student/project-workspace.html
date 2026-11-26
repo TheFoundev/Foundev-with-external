@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f1e5">
+    <title>Project Workspace | Foundev</title>
+    <meta name="description" content="Learn with your Foundev project package.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../institute-users/assets/css/student-dashboard.css">
+    <link rel="stylesheet" href="../assets/css/project-workspace.css?v=assessment-retry-certificate-20261123">
+    <script src="../assets/js/project-workspace.js?v=assessment-retry-certificate-20261123" defer></script>
+</head>
+<body class="external-workspace learning-workspace-page">
+<header class="workspace-header">
+    <a class="workspace-brand" href="my-projects.html" aria-label="Foundev My Learning"><img src="../../assets/images/foundev-logo.png" alt="Foundev"></a>
+    <div class="workspace-project-heading"><span>PROJECT WORKSPACE</span><strong id="workspace-project-title">Loading project…</strong></div>
+    <button type="button" id="outline-toggle" class="workspace-outline-toggle" aria-expanded="false" aria-controls="workspace-outline">Course outline</button>
+    <a class="workspace-back-link" href="my-projects.html">← My Learning</a>
+</header>
+<div class="workspace-drawer-overlay" id="workspace-overlay" hidden></div>
+<div class="project-workspace-grid">
+    <aside class="workspace-outline" id="workspace-outline" aria-label="Course outline">
+        <div class="outline-heading"><div><p class="eyebrow">YOUR PROJECT</p><h1 id="outline-project-title">Course outline</h1></div><button type="button" id="outline-close" aria-label="Close course outline">×</button></div>
+        <div class="today-goal-card"><strong>Today's goal</strong><span id="today-goal-count">0 / 1 items</span><div class="goal-track"><span id="today-goal-progress"></span></div></div>
+        <p id="outline-state" class="workspace-state" role="status">Loading modules…</p>
+        <nav id="course-outline-list" class="course-outline-list" aria-label="Project modules"></nav>
+    </aside>
+    <main class="workspace-content" id="workspace-main">
+        <div class="workspace-content-toolbar"><button type="button" id="mobile-outline-open" aria-controls="workspace-outline">☰ Outline</button><span id="item-location">Purchased access</span><span id="workspace-access-label"></span></div>
+        <section id="workspace-state" class="workspace-empty-state" role="status"><strong>Loading project…</strong><span>Opening your learning package.</span></section>
+        <article id="learning-viewer" class="learning-viewer" hidden>
+            <div id="item-content" class="learning-item-content"></div>
+            <header class="learning-item-heading"><p id="learning-item-type" class="eyebrow"></p><h1 id="learning-item-title"></h1><p id="learning-item-module"></p></header>
+            <div class="learning-item-actions"><button type="button" id="mark-complete" class="secondary-button">Mark as complete</button><button type="button" id="next-item" class="primary-link">Go to next item <span aria-hidden="true">→</span></button></div>
+            <p id="learning-save-status" class="learning-save-status" aria-live="polite"></p>
+            <div class="learning-feedback" aria-label="Feedback"><span>Was this useful?</span><button type="button" data-feedback="up" aria-label="Helpful">Helpful</button><button type="button" data-feedback="down" aria-label="Not helpful">Not helpful</button><button type="button" data-feedback="report">Report a problem</button></div>
+        </article>
+    </main>
+    <aside class="workspace-tools" aria-label="Project tools">
+        <div class="workspace-tool-tabs" role="tablist" aria-label="Project tools"><button type="button" role="tab" aria-selected="true" data-tool-tab="notes">Notes</button><button type="button" role="tab" aria-selected="false" data-tool-tab="transcript">Transcript</button></div>
+        <section id="tool-panel" class="workspace-tool-panel" role="tabpanel" aria-live="polite"></section>
+        <section id="source-code-card" class="source-code-card" aria-labelledby="source-code-heading" hidden>
+            <p class="eyebrow">PROJECT RESOURCE</p>
+            <h2 id="source-code-heading">Source code</h2>
+            <p id="source-code-detail">Checking source code availability…</p>
+            <a id="source-code-download" class="secondary-button" href="#" hidden download>Download source code</a>
+        </section>
+    </aside>
+</div>
+<section id="assessment-exam" class="assessment-exam" aria-labelledby="exam-title" hidden>
+    <header class="exam-header"><a href="my-projects.html" class="exam-brand"><span class="exam-brand-mark">F</span><span>FOUNDEV<small>LEARNING STUDIO</small></span></a><div class="exam-heading"><span>ASSESSMENT</span><h1 id="exam-title">Assessment</h1></div><div class="exam-timer-card"><span>TIME REMAINING</span><strong id="exam-timer" aria-live="off">--:--</strong></div></header>
+    <p id="exam-announcement" class="visually-hidden" aria-live="polite"></p>
+    <div id="exam-start-view" class="exam-card" hidden></div>
+    <div id="exam-results-view" class="exam-card exam-results" hidden></div>
+    <div id="exam-question-view" class="exam-layout" hidden>
+        <aside class="exam-sidebar"><div class="exam-sidebar-heading"><span>YOUR PROGRESS</span><strong>Questions</strong><small>Select a number to move through the assessment.</small></div><nav id="exam-navigator" class="exam-navigator" aria-label="Question navigator"></nav><div class="exam-legend"><span><i class="legend-dot is-answered"></i>Answered</span><span><i class="legend-dot"></i>Not answered</span><span><i class="legend-dot is-flagged"></i>Flagged</span></div></aside>
+        <main class="exam-main"><section id="exam-question" class="exam-question" tabindex="-1"></section><footer class="exam-controls"><div class="exam-save-wrap"><span class="save-indicator" aria-hidden="true"></span><span id="exam-save-status" aria-live="polite">Saved</span></div><button type="button" id="exam-flag" class="secondary-button">Flag for review</button><div class="exam-step-controls"><button type="button" id="exam-previous" class="secondary-button">Previous</button><button type="button" id="exam-next" class="secondary-button">Next</button></div><button type="button" id="exam-submit" class="primary-link">Submit assessment</button></footer></main>
+    </div>
+    <div id="exam-blocker" class="exam-blocker" role="alertdialog" aria-modal="true" aria-labelledby="exam-blocker-title" hidden><section><h2 id="exam-blocker-title">Return to fullscreen to continue</h2><p>Your timer continues while you are away.</p><button type="button" id="exam-return-fullscreen" class="primary-link">Return to assessment</button></section></div>
+    <div id="exam-confirm" class="exam-blocker" role="dialog" aria-modal="true" aria-labelledby="exam-confirm-title" hidden><section><h2 id="exam-confirm-title">Submit assessment?</h2><p id="exam-submit-summary"></p><button type="button" id="exam-confirm-submit" class="primary-link">Confirm submission</button><button type="button" id="exam-cancel-submit" class="secondary-button">Keep working</button></section></div>
+    <button type="button" id="exam-report-problem" class="exam-report">Report a technical problem</button>
+    <footer class="exam-shell-footer"><span>FOUNDEV LEARNING STUDIO</span><span>Take your time. Your progress saves automatically.</span></footer>
+</section>
+</body>
+</html>

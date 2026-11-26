@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F7F4EE">
+    <meta name="description" content="Choose the Foundev account type that fits you.">
+    <title>Choose account type | Foundev</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/account-type.css">
+    <script src="../js/account-type.js" defer></script>
+</head>
+<body class="account-type-page">
+    <header class="account-type-header">
+        <a class="account-type-brand" href="../index.html" aria-label="Foundev home">foundev<span>.</span></a>
+        <a id="account-type-back" href="../index.html">Back to Foundev</a>
+    </header>
+
+    <main class="account-type-main">
+        <p class="account-type-eyebrow">ONE COMMUNITY, DIFFERENT WORKSPACES</p>
+        <h1 id="account-type-title">Choose your account type</h1>
+        <p id="account-type-description">Choose the option that best describes you to continue.</p>
+
+        <section class="account-type-grid" aria-label="Account types">
+            <a class="account-type-card" data-account="external" href="login.html">
+                <span class="account-type-number">01</span>
+                <span class="account-type-icon" aria-hidden="true">↗</span>
+                <strong>External student</strong>
+                <span>I'm studying independently or outside a Foundev partner institution.</span>
+                <span class="account-type-action">Continue <span aria-hidden="true">→</span></span>
+            </a>
+
+            <a class="account-type-card" data-account="institute-student" href="institute-student-login.html">
+                <span class="account-type-number">02</span>
+                <span class="account-type-icon" aria-hidden="true">⌂</span>
+                <strong>Institute student</strong>
+                <span>My college or institution has a Foundev student workspace.</span>
+                <span class="account-type-action">Continue <span aria-hidden="true">→</span></span>
+            </a>
+
+            <a class="account-type-card" data-account="institute-admin" href="institute-admin-login.html">
+                <span class="account-type-number">03</span>
+                <span class="account-type-icon" aria-hidden="true">▦</span>
+                <strong>College administrator</strong>
+                <span>I manage a college or institution on Foundev.</span>
+                <span class="account-type-action">Continue <span aria-hidden="true">→</span></span>
+            </a>
+        </section>
+
+        <p id="institution-signup-note" class="account-type-note" hidden>
+            Setting up an institution? <a href="institute-partnership.html">Start a partnership application</a>.
+        </p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F7F4EE">
+    <meta name="description" content="Browse Foundev projects across software, data, AI, cybersecurity, cloud and more.">
+    <title>Project Directory | Foundev</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/projects.css?v=project-discovery-20261121">
+    <script src="../js/projects.js?v=project-discovery-20261121" defer></script>
+</head>
+<body class="directory-page">
+    <header class="directory-header">
+        <a class="directory-brand" href="../index.html" aria-label="Foundev home">foundev<span>.</span></a>
+        <nav aria-label="Main navigation" data-auth-ready="false">
+            <a href="../index.html">Home</a>
+            <a href="account-type.html?mode=login" data-directory-auth="login">Log in</a>
+            <a class="directory-header-cta" href="account-type.html?mode=signup" data-directory-auth="signup">Sign up</a>
+        </nav>
+    </header>
+
+    <main class="directory-main">
+        <section class="directory-intro">
+            <p class="directory-eyebrow">THE FOUNDEV PROJECT INDEX</p>
+            <h1>Find your next<br><span>thing to build.</span></h1>
+            <p>Search real project ideas by name, technology, skill, or domain. Compare the challenge and choose what you want to make next.</p>
+        </section>
+
+        <section class="catalogue-search-panel" aria-label="Search and filter projects">
+            <div class="catalogue-search-heading">
+                <div><p class="directory-eyebrow">A BETTER WAY TO EXPLORE</p><h2>What would you like to build?</h2></div>
+                <span id="catalogue-total" class="catalogue-total" aria-live="polite">Loading catalogue…</span>
+            </div>
+            <div class="catalogue-controls">
+                <label class="catalogue-search-field" for="project-search"><span>Search projects</span><span class="catalogue-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="project-search" type="search" autocomplete="off" placeholder="Try “computer vision”, “Python”, or “build an app”…"><kbd>Ctrl K</kbd></span></label>
+                <label class="catalogue-select" for="project-domain"><span>Domain</span><select id="project-domain"><option value="">All domains</option></select></label>
+                <label class="catalogue-select" for="project-difficulty"><span>Experience level</span><select id="project-difficulty"><option value="">Any level</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label>
+                <label class="catalogue-select" for="project-sort"><span>Sort by</span><select id="project-sort"><option value="relevance">Best match</option><option value="title">Project name</option><option value="difficulty">Experience level</option></select></label>
+                <button id="clear-project-filters" class="clear-project-filters" type="button">Clear filters</button>
+            </div>
+            <p class="catalogue-search-hint">Search matches project names, descriptions, domains, and technologies.</p>
+        </section>
+
+        <section id="project-list-section" class="project-list-section" aria-labelledby="project-list-heading">
+            <div class="directory-section-heading project-list-heading">
+                <div><p class="directory-eyebrow">BUILT FOR LEARNING BY DOING</p><h2 id="project-list-heading">All projects</h2></div>
+                <div class="project-list-tools"><span id="project-result-count" class="project-result-count" aria-live="polite"></span><button id="refresh-projects" class="refresh-projects" type="button">Refresh catalogue</button></div>
+            </div>
+            <p id="catalogue-notice" class="catalogue-notice" role="status" hidden></p>
+            <p class="pricing-note">External institution prices are available after you log in. Prices appear only when configured for a project.</p>
+            <div id="project-grid" class="directory-project-grid" aria-live="polite"><p class="directory-loading">Loading the project catalogue…</p></div>
+        </section>
+    </main>
+
+    <footer class="directory-footer"><a class="directory-brand" href="../index.html">foundev<span>.</span></a><p>Learn. Build. Launch.</p></footer>
+</body>
+</html>

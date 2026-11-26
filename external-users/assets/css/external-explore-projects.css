@@ -1,0 +1,34 @@
+.external-explore-page {
+    --page-gutter: 34px;
+    --color-bg: #f8f1e5;
+    --color-surface: #fffdf8;
+    --color-ink: #2c1b10;
+    --color-muted: #725e4d;
+    --color-border: #e8ddcd;
+    --color-border-strong: #d8c5ae;
+    --color-brown: #8d592b;
+    --font-body: "DM Sans", sans-serif;
+    --font-heading: "Manrope", sans-serif;
+    --font-mono: "DM Sans", sans-serif;
+}
+.external-explore-page .external-explore-content { max-width:none; padding:0; }
+.external-project-browser #workspace-learning-view[hidden],
+.external-project-browser #workspace-explore-view[hidden] { display:none !important; }
+.external-project-browser .workspace-explore-view { min-height:60vh; }
+.external-project-browser.external-explore-page .directory-main { padding-top:34px; }
+.external-explore-page .directory-main { width:100%; max-width:1480px; margin:0 auto; padding:36px clamp(24px,4vw,58px) 70px; }
+.external-explore-page .directory-intro { max-width:850px; margin:0 0 35px; }
+.external-explore-page .directory-intro h1 { font-size:clamp(40px,5vw,64px); }
+.external-explore-page .catalogue-search-panel { margin-bottom:48px; }
+.external-explore-page .directory-project-card { background:#fffdf8; }
+.external-explore-page .directory-project-card:hover { border-color:#cbb89f; }
+.external-explore-page .project-card-tag { background:#f7f1e8; }
+.external-explore-page .catalogue-input-wrap:focus-within { border-color:#8d592b; box-shadow:0 0 0 3px #8d592b18; }
+.external-explore-page .catalogue-select select { accent-color:#8d592b; }
+@media(max-width:700px) {
+    .external-explore-page .main-area { margin-left:0; }
+    .external-explore-page .external-explore-content { padding:0; }
+    .external-explore-page .directory-main { padding:25px 18px 48px; }
+    .external-explore-page .directory-intro { margin-bottom:25px; }
+    .external-explore-page .catalogue-search-panel { margin-bottom:36px; }
+}

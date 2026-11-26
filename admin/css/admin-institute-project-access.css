@@ -1,0 +1,652 @@
+
+/* =========================================================
+   FOUNDEV ADMIN
+   INSTITUTE PROJECT ACCESS
+   File: admin/css/admin-institute-project-access.css
+========================================================= */
+
+/* =========================================================
+   PAGE FOUNDATION
+========================================================= */
+
+.institute-access-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.admin-section-description {
+    margin: 7px 0 0;
+    color: var(--admin-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.institute-access-help {
+    margin: 8px 0 0;
+    color: var(--admin-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   INSTITUTION SELECTOR
+========================================================= */
+
+.institute-access-selector-card {
+    padding: 26px;
+}
+
+.institute-access-selector-card .admin-form-field {
+    max-width: 620px;
+}
+
+.institute-access-selector-card select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--admin-border);
+    border-radius: var(--admin-radius-sm);
+    background: #fff;
+    color: var(--admin-ink);
+    font: inherit;
+    outline: none;
+    transition:
+        border-color var(--admin-duration-normal) var(--admin-ease),
+        box-shadow var(--admin-duration-normal) var(--admin-ease);
+}
+
+.institute-access-selector-card select:focus {
+    border-color: var(--admin-copper);
+    box-shadow: 0 0 0 3px rgba(174, 119, 75, 0.12);
+}
+
+.institute-access-selected-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 24px;
+    padding: 18px 20px;
+    border: 1px solid var(--admin-border);
+    border-radius: var(--admin-radius-sm);
+    background: var(--admin-surface);
+}
+
+.institute-access-selected-info > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.institute-access-selected-info > div:first-child > span {
+    color: var(--admin-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.institute-access-selected-info strong {
+    color: var(--admin-ink);
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.institute-access-selected-info small {
+    color: var(--admin-muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.institute-access-selected-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    color: var(--admin-success);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.institute-access-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--admin-success);
+}
+
+/* =========================================================
+   PROJECT ASSIGNMENT CARD
+========================================================= */
+
+.institute-access-project-card {
+    overflow: hidden;
+    padding: 0;
+}
+
+.institute-access-selection-count {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 7px;
+    padding: 10px 15px;
+    border: 1px solid var(--admin-border);
+    border-radius: 999px;
+    background: #fff;
+    white-space: nowrap;
+}
+
+.institute-access-selection-count strong {
+    color: var(--admin-copper-dark);
+    font-family: var(--admin-mono);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.institute-access-selection-count span {
+    color: var(--admin-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.institute-access-toolbar {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.5fr) repeat(3, minmax(135px, 1fr));
+    gap: 12px;
+    padding: 22px;
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.institute-access-search {
+    position: relative;
+    min-width: 0;
+}
+
+.institute-access-search svg {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    width: 17px;
+    height: 17px;
+    transform: translateY(-50%);
+    fill: none;
+    stroke: var(--admin-muted);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.institute-access-search input,
+.institute-access-toolbar select {
+    width: 100%;
+    height: 44px;
+    min-width: 0;
+    border: 1px solid var(--admin-border);
+    border-radius: var(--admin-radius-sm);
+    background: #fff;
+    color: var(--admin-ink);
+    font-family: var(--admin-font);
+    font-size: 12px;
+    outline: none;
+    transition:
+        border-color var(--admin-duration-normal) var(--admin-ease),
+        box-shadow var(--admin-duration-normal) var(--admin-ease);
+}
+
+.institute-access-search input {
+    padding: 0 12px 0 40px;
+}
+
+.institute-access-toolbar select {
+    padding: 0 11px;
+}
+
+.institute-access-search input:focus,
+.institute-access-toolbar select:focus {
+    border-color: var(--admin-copper);
+    box-shadow: 0 0 0 3px rgba(174, 119, 75, 0.10);
+}
+
+.institute-access-search input::placeholder {
+    color: var(--admin-muted);
+}
+
+.institute-access-search input:disabled,
+.institute-access-toolbar select:disabled {
+    background: #f5f3ef;
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+/* =========================================================
+   BULK ACTIONS
+========================================================= */
+
+.institute-access-bulk-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 22px;
+    border-bottom: 1px solid var(--admin-border);
+    background: #fbfaf8;
+}
+
+.institute-access-bulk-actions > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+}
+
+.institute-access-bulk-actions .admin-text-link {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--admin-copper-dark);
+    font-family: var(--admin-font);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color var(--admin-duration-normal) var(--admin-ease);
+}
+
+.institute-access-bulk-actions .admin-text-link:hover:not(:disabled) {
+    color: var(--admin-ink);
+}
+
+.institute-access-bulk-actions .admin-text-link:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.institute-access-bulk-actions > span {
+    color: var(--admin-muted);
+    font-size: 11px;
+    text-align: right;
+}
+
+/* =========================================================
+   PROJECT LIST
+========================================================= */
+
+.institute-access-project-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 22px;
+    min-height: 220px;
+}
+
+.institute-access-project-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+    padding: 19px;
+    border: 1px solid var(--admin-border);
+    border-radius: var(--admin-radius-sm);
+    background: #fff;
+    cursor: pointer;
+    transition:
+        border-color var(--admin-duration-normal) var(--admin-ease),
+        background var(--admin-duration-normal) var(--admin-ease),
+        box-shadow var(--admin-duration-normal) var(--admin-ease),
+        transform var(--admin-duration-normal) var(--admin-ease);
+}
+
+.institute-access-project-item:hover {
+    border-color: var(--admin-border-strong);
+    box-shadow: var(--admin-shadow-card);
+    transform: translateY(-2px);
+}
+
+.institute-access-project-item.is-selected {
+    border-color: var(--admin-copper);
+    background: #fcf9f5;
+}
+
+.institute-access-project-item.is-selected:hover {
+    border-color: var(--admin-copper-dark);
+}
+
+.institute-access-project-checkbox {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    margin-top: 2px;
+}
+
+.institute-access-project-checkbox input {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: var(--admin-copper-dark);
+    cursor: pointer;
+}
+
+.institute-access-project-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.institute-access-project-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.institute-access-project-heading strong {
+    color: var(--admin-ink);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.institute-access-project-domain {
+    color: var(--admin-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.institute-access-project-description {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--admin-muted);
+    font-size: 11px;
+    line-height: 1.65;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.institute-access-project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.institute-access-project-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 8px;
+    border: 1px solid var(--admin-border);
+    border-radius: 999px;
+    background: #faf9f7;
+    color: var(--admin-muted);
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.institute-access-project-tag.is-mini {
+    color: #87613d;
+    border-color: #eadbc9;
+    background: #faf4ec;
+}
+
+.institute-access-project-tag.is-major {
+    color: #665a88;
+    border-color: #e1d9ed;
+    background: #f6f3fa;
+}
+
+.institute-access-project-tag.is-beginner {
+    color: #347a5b;
+    border-color: #d5e9dd;
+    background: #f1f8f3;
+}
+
+.institute-access-project-tag.is-intermediate {
+    color: #9b7338;
+    border-color: #eadfc8;
+    background: #faf7ef;
+}
+
+.institute-access-project-tag.is-advanced {
+    color: #995a56;
+    border-color: #efd9d6;
+    background: #fcf4f2;
+}
+
+.institute-access-project-item:focus-within {
+    outline: 2px solid var(--admin-copper);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   EMPTY STATES
+========================================================= */
+
+.institute-access-empty {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.institute-access-empty strong {
+    color: var(--admin-ink);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.institute-access-empty p {
+    max-width: 380px;
+    margin: 8px 0 0;
+    color: var(--admin-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   FOOTER AND SAVE ACTIONS
+========================================================= */
+
+.institute-access-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 21px 22px;
+    border-top: 1px solid var(--admin-border);
+    background: #fbfaf8;
+}
+
+.institute-access-footer-note {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.institute-access-footer-note strong {
+    color: var(--admin-ink);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.institute-access-footer-note span {
+    color: var(--admin-muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.institute-access-footer-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.institute-access-footer-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   LOADING STATE
+========================================================= */
+
+.institute-access-loading {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    min-height: 180px;
+    color: var(--admin-muted);
+    font-size: 12px;
+}
+
+.institute-access-spinner {
+    width: 19px;
+    height: 19px;
+    border: 2px solid var(--admin-border);
+    border-top-color: var(--admin-copper);
+    border-radius: 50%;
+    animation: institute-access-spin 0.75s linear infinite;
+}
+
+@keyframes institute-access-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+    .institute-access-toolbar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .institute-access-search {
+        grid-column: 1 / -1;
+    }
+
+    .institute-access-project-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+    .institute-access-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .institute-access-selector-card {
+        padding: 18px;
+    }
+
+    .institute-access-selected-info {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+        padding: 15px;
+    }
+
+    .institute-access-toolbar {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+
+    .institute-access-search {
+        grid-column: auto;
+    }
+
+    .institute-access-bulk-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 16px;
+    }
+
+    .institute-access-bulk-actions > span {
+        text-align: left;
+    }
+
+    .institute-access-project-list {
+        padding: 14px;
+    }
+
+    .institute-access-project-item {
+        padding: 15px;
+    }
+
+    .institute-access-footer {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 17px;
+    }
+
+    .institute-access-footer-actions {
+        width: 100%;
+    }
+
+    .institute-access-footer-actions button {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .institute-access-selection-count {
+        padding: 8px 11px;
+    }
+}
+
+@media (max-width: 420px) {
+    .institute-access-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .institute-access-footer-actions {
+        flex-direction: column-reverse;
+    }
+
+    .institute-access-footer-actions button {
+        width: 100%;
+    }
+
+    .institute-access-project-heading {
+        flex-direction: column;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY AND MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .institute-access-project-item,
+    .institute-access-search input,
+    .institute-access-toolbar select {
+        transition: none;
+    }
+
+    .institute-access-spinner {
+        animation-duration: 2s;
+    }
+}

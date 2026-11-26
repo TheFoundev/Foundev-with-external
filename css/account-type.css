@@ -1,0 +1,21 @@
+.account-type-page { min-height:100vh; }
+.account-type-header { min-height:76px; padding:14px var(--page-gutter); display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--color-border); }
+.account-type-brand { color:var(--color-ink); font-size:28px; font-weight:750; letter-spacing:-.075em; }
+.account-type-brand span { color:var(--color-brown); }
+.account-type-header > a:last-child { color:var(--color-muted); font-size:13px; }
+.account-type-main { width:min(1000px,calc(100% - 2 * var(--page-gutter))); margin:0 auto; padding:clamp(58px,9vw,110px) 0 90px; text-align:center; }
+.account-type-eyebrow { margin:0 0 13px; color:var(--color-muted); font-family:var(--font-mono); font-size:10px; letter-spacing:.14em; }
+.account-type-main h1 { margin:0 0 12px; font-size:clamp(36px,6vw,58px); letter-spacing:-.065em; line-height:1.05; }
+.account-type-main > p:not(.account-type-eyebrow):not(.account-type-note) { margin:0 auto; max-width:560px; }
+.account-type-grid { margin-top:38px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; text-align:left; }
+.account-type-card { min-height:250px; padding:23px; display:flex; flex-direction:column; align-items:flex-start; border:1px solid var(--color-border); border-radius:var(--radius-md); background:var(--color-surface); transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+.account-type-card:hover { transform:translateY(-3px); border-color:var(--color-border-strong); box-shadow:var(--shadow-soft); }
+.account-type-number { color:var(--color-muted); font-family:var(--font-mono); font-size:10px; }
+.account-type-icon { width:40px; height:40px; margin:19px 0 17px; display:grid; place-items:center; border-radius:13px; background:var(--color-surface-muted); color:var(--color-brown); font-size:20px; }
+.account-type-card strong { margin-bottom:7px; font-size:17px; }
+.account-type-card > span:nth-last-child(2) { color:var(--color-muted); font-size:12px; line-height:1.65; }
+.account-type-action { width:100%; margin-top:auto; padding-top:17px; display:flex; justify-content:space-between; color:var(--color-brown); font-size:12px; font-weight:700; }
+.account-type-note { margin-top:25px; font-size:13px; }
+.account-type-note a { color:var(--color-brown); font-weight:650; text-decoration:underline; text-underline-offset:3px; }
+.account-type-note[hidden] { display:none; }
+@media(max-width:760px) { .account-type-grid { grid-template-columns:1fr; } .account-type-card { min-height:210px; } }

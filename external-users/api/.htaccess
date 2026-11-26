@@ -1,0 +1,3 @@
+RewriteEngine On
+# Path-style URLs let sandboxed package HTML resolve its original relative assets.
+RewriteRule ^package-file/([0-9]+)/(.+)$ project-file.php?project=$1&path=$2 [B,NC,QSA,L]

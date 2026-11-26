@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F7F4EE">
+    <meta name="description" content="Confirm your Foundev project payment.">
+    <title>Payment Status | Foundev</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../assets/css/external-student-dashboard.css">
+    <link rel="stylesheet" href="../assets/css/checkout.css">
+    <script src="../assets/js/payment-return.js" defer></script>
+</head>
+<body class="checkout-page">
+    <header class="external-dashboard-header">
+        <a class="directory-brand" href="../../index.html" aria-label="Foundev home">foundev<span>.</span></a>
+        <nav aria-label="Payment navigation">
+            <a href="dashboard.html">My dashboard</a>
+        </nav>
+    </header>
+    <main class="checkout-main">
+        <section class="checkout-intro">
+            <p class="dashboard-eyebrow">PAYMENT UPDATE</p>
+            <h1 id="payment-heading">Checking your payment.</h1>
+            <p id="payment-description">We’re confirming the payment with Cashfree. This can take a few seconds.</p>
+        </section>
+        <p id="payment-message" class="checkout-message" role="status" hidden></p>
+        <section class="checkout-card payment-return-card">
+            <p id="payment-detail">Please keep this page open while we verify your order.</p>
+            <div class="payment-return-actions">
+                <a id="payment-dashboard-link" class="payment-return-primary" href="dashboard.html" hidden>Go to your dashboard</a>
+                <a class="payment-return-secondary" href="my-projects.html#explore">Browse projects</a>
+            </div>
+        </section>
+    </main>
+    <footer class="external-dashboard-footer">
+        <a class="directory-brand" href="../../index.html">foundev<span>.</span></a>
+        <span>Learn. Build. Launch.</span>
+    </footer>
+</body>
+</html>
