@@ -17,3 +17,6 @@ ai_service/.env
 ai_service/.venv/
 __pycache__/
 *.pyc
+
+# Local education site copy - not part of this repository
+/Foundev-Edu-main/

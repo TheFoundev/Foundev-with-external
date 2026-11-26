@@ -14,7 +14,7 @@ try {
     $attemptId = filter_var($body['attempt_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
     $projectId = filter_var($body['project_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
     $type = strtolower(trim((string) ($body['type'] ?? '')));
-    $allowed = ['fullscreen_exit','visibility_hidden','window_blur','blocked_shortcut','context_menu','copy_paste','back_navigation','resume'];
+    $allowed = ['fullscreen_exit','visibility_hidden','window_blur','blocked_shortcut','screenshot_shortcut','context_menu','copy_paste','back_navigation','resume'];
     if (!$attemptId || !$projectId || !in_array($type, $allowed, true)) external_learning_json(422, ['success' => false, 'message' => 'Invalid assessment violation.']);
     external_assessment_require_project_access($pdo, (int) $user['id'], (int) $projectId);
 

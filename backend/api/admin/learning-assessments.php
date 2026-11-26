@@ -63,7 +63,7 @@ try {
             $row['project_id'] = (int) $row['project_id']; $row['package_id'] = (int) $row['package_id'];
             $row['setting_id'] = $row['setting_id'] !== null ? (int) $row['setting_id'] : null;
             $row['duration_minutes'] = $row['duration_minutes'] !== null ? (int) $row['duration_minutes'] : null;
-            $row['max_attempts'] = $row['max_attempts'] !== null ? (int) $row['max_attempts'] : 1;
+            $row['max_attempts'] = $row['max_attempts'] !== null ? (int) $row['max_attempts'] : 3;
             $row['max_violations'] = $row['max_violations'] !== null ? (int) $row['max_violations'] : 3;
             $row['attempts_count'] = (int) $row['attempts_count']; $row['review_count'] = (int) $row['review_count'];
             $row['show_score_on_submit'] = (bool) $row['show_score_on_submit'];

@@ -130,6 +130,7 @@ function external_assessment_assert_unlocked(PDO $pdo, int $userId, int $project
            ON p.user_id = :user_id AND p.project_id = :project_id AND p.stable_key = earlier.stable_key
          WHERE earlier.package_id = :package_id AND earlier.module_key <> :module_key
            AND earlier.sort_order < :sort_order
+           AND earlier.is_available = 1 AND earlier.is_protected = 0
            AND earlier.item_kind IN ('lesson','assignment','assessment')
            AND COALESCE(p.status, 'not_started') <> 'completed'"
     );
@@ -244,13 +245,13 @@ function external_assessment_student_review(PDO $pdo, array $attempt): ?array
 
 function external_assessment_student_progress(PDO $pdo, int $settingId, int $userId, int $maxAttempts): array
 {
-    $stmt = $pdo->prepare("SELECT COUNT(*) AS attempts_used, SUM(CASE WHEN score > 50 THEN 1 ELSE 0 END) AS passing_attempts, COUNT(score) AS graded_attempts FROM external_assessment_attempts WHERE setting_id=:setting AND user_id=:user AND status NOT IN ('in_progress','closed')");
+    $stmt = $pdo->prepare("SELECT COUNT(*) AS attempts_used, SUM(CASE WHEN score > 50 THEN 1 ELSE 0 END) AS passing_attempts, COUNT(score) AS graded_attempts, MAX(score) AS best_score FROM external_assessment_attempts WHERE setting_id=:setting AND user_id=:user AND status NOT IN ('in_progress','closed')");
     $stmt->execute(['setting' => $settingId, 'user' => $userId]);
     $row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
     $used = (int) ($row['attempts_used'] ?? 0); $graded = (int) ($row['graded_attempts'] ?? 0);
     $passed = (int) ($row['passing_attempts'] ?? 0) > 0;
     $failed = !$passed && $used >= $maxAttempts && $graded >= $maxAttempts;
-    return ['attempts_used' => $used, 'max_attempts' => $maxAttempts, 'passed' => $passed, 'failed' => $failed, 'retry_available' => !$passed && !$failed && $used < $maxAttempts, 'status' => $passed ? 'passed' : ($failed ? 'failed' : 'in_progress')];
+    return ['attempts_used' => $used, 'max_attempts' => $maxAttempts, 'passed' => $passed, 'failed' => $failed, 'retry_available' => !$passed && !$failed && $used < $maxAttempts, 'best_score' => $row['best_score'] !== null ? (float) $row['best_score'] : null, 'status' => $passed ? 'passed' : ($failed ? 'failed' : 'in_progress')];
 }
 
 function external_assessment_record_progress(PDO $pdo, int $userId, int $projectId, string $stableKey, array $progress): void

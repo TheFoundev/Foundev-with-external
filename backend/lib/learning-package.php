@@ -141,6 +141,9 @@ function foundev_index_zip(string $zipPath, string $stagingDirectory, bool $extr
             $name = preg_replace('~/+~', '/', $name) ?? $name;
             if (isset($entries[$name])) throw new InvalidArgumentException('The ZIP contains duplicate paths.');
 
+            // Exercise assignments are retired from learner packages; keep lesson and assessment files intact.
+            if (preg_match('~(?:^|/)modules/[^/]+/exercises?/~i', $name)) continue;
+
             $opsys = 0;
             $attributes = 0;
             if ($zip->getExternalAttributesIndex($i, $opsys, $attributes)) {

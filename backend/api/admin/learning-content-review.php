@@ -589,27 +589,6 @@ function lcr_build_curriculum(
         }
 
         /*
-        | Exercises are also Markdown files.
-        */
-
-        foreach ($actualFiles as $file) {
-            if (
-                str_starts_with($file, $moduleDirectory . '/exercises/')
-                && preg_match('~\.md$~i', $file)
-            ) {
-                try {
-                    $module['exercises'][] = [
-                        'file_path' => $file,
-                        'content' => $reader->read($file),
-                        'content_format' => 'markdown',
-                    ];
-                } catch (Throwable $e) {
-                    $errors[] = $e->getMessage();
-                }
-            }
-        }
-
-        /*
         | Assessment questions.
         */
 
@@ -978,6 +957,13 @@ try {
                 'included_files' => $reader->names(),
                 'manifest_inferred' => true,
             ];
+        }
+
+        if (is_array($manifest['included_files'] ?? null)) {
+            $manifest['included_files'] = array_values(array_filter(
+                $manifest['included_files'],
+                static fn($file): bool => !is_string($file) || !preg_match('~(?:^|/)modules/[^/]+/exercises?/~i', str_replace('\\', '/', $file))
+            ));
         }
 
         // A manifest must be an object, not a JSON list.

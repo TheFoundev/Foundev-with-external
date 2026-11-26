@@ -50,6 +50,7 @@ try {
                    ON p.user_id = :user_id AND p.project_id = :project_id AND p.stable_key = earlier.stable_key
                  WHERE earlier.package_id = :package_id AND earlier.module_key <> :module_key
                    AND earlier.sort_order < :sort_order
+                   AND earlier.is_available = 1 AND earlier.is_protected = 0
                    AND earlier.item_kind IN ('lesson','assignment','assessment')
                    AND COALESCE(p.status, 'not_started') <> 'completed'"
             );

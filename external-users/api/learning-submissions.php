@@ -23,7 +23,7 @@ try {
     $lockStmt = $pdo->prepare('SELECT learning_sequential_lock FROM project_catalogue WHERE id = :id');
     $lockStmt->execute(['id' => $projectId]);
     if ((bool) $lockStmt->fetchColumn() && $item['module_key'] !== null) {
-        $blockedStmt = $pdo->prepare("SELECT COUNT(*) FROM learning_package_items before_item LEFT JOIN external_student_item_progress p ON p.user_id = :user_id AND p.project_id = :project_id AND p.stable_key = before_item.stable_key WHERE before_item.package_id = :package_id AND before_item.module_key <> :module_key AND before_item.sort_order < :sort_order AND before_item.item_kind IN ('lesson','assignment','assessment') AND COALESCE(p.status, 'not_started') <> 'completed'");
+        $blockedStmt = $pdo->prepare("SELECT COUNT(*) FROM learning_package_items before_item LEFT JOIN external_student_item_progress p ON p.user_id = :user_id AND p.project_id = :project_id AND p.stable_key = before_item.stable_key WHERE before_item.package_id = :package_id AND before_item.module_key <> :module_key AND before_item.sort_order < :sort_order AND before_item.is_available = 1 AND before_item.is_protected = 0 AND before_item.item_kind IN ('lesson','assignment','assessment') AND COALESCE(p.status, 'not_started') <> 'completed'");
         $blockedStmt->execute(['user_id' => (int) $user['id'], 'project_id' => (int) $projectId, 'package_id' => (int) $package['id'], 'module_key' => $item['module_key'], 'sort_order' => (int) $item['sort_order']]);
         if ((int) $blockedStmt->fetchColumn() > 0) external_learning_json(423, ['success' => false, 'message' => 'Complete the previous module to unlock this assignment.']);
     }

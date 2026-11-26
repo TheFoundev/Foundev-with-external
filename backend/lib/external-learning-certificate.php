@@ -22,13 +22,10 @@ function external_learning_issue_certificate(PDO $pdo, int $userId, int $project
         if (!$config) return false;
         $outcome = external_assessment_student_progress($pdo, (int) $config['id'], $userId, (int) $config['max_attempts']);
         if (empty($outcome['passed']) && empty($outcome['failed'])) return false;
-        if (!empty($outcome['passed'])) {
-            $best = $pdo->prepare('SELECT MAX(score) FROM external_assessment_attempts WHERE setting_id=:setting AND user_id=:user AND status NOT IN (\'in_progress\',\'closed\') AND score > 50');
-            $best->execute(['setting' => (int) $config['id'], 'user' => $userId]);
-            $scores[] = (float) $best->fetchColumn();
-        } else {
-            $scores[] = 0.0;
-        }
+        $best = $pdo->prepare('SELECT MAX(score) FROM external_assessment_attempts WHERE setting_id=:setting AND user_id=:user AND status NOT IN (\'in_progress\',\'closed\')');
+        $best->execute(['setting' => (int) $config['id'], 'user' => $userId]);
+        $bestScore = $best->fetchColumn();
+        $scores[] = $bestScore !== false && $bestScore !== null ? (float) $bestScore : 0.0;
     }
     if (!$scores) return false;
     $finalScore = round(array_sum($scores) / count($scores), 2);

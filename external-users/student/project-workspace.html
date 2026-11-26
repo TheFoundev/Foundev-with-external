@@ -10,8 +10,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../institute-users/assets/css/student-dashboard.css">
-    <link rel="stylesheet" href="../assets/css/project-workspace.css?v=assessment-retry-certificate-20261123">
-    <script src="../assets/js/project-workspace.js?v=assessment-retry-certificate-20261123" defer></script>
+    <link rel="stylesheet" href="../assets/css/project-workspace.css?v=assessment-best-capture-20261126">
+    <script src="../assets/js/project-workspace.js?v=assessment-best-capture-20261126" defer></script>
 </head>
 <body class="external-workspace learning-workspace-page">
 <header class="workspace-header">
@@ -46,7 +46,10 @@
             <p class="eyebrow">PROJECT RESOURCE</p>
             <h2 id="source-code-heading">Source code</h2>
             <p id="source-code-detail">Checking source code availability…</p>
-            <a id="source-code-download" class="secondary-button" href="#" hidden download>Download source code</a>
+            <div class="source-code-actions">
+                <a id="source-code-download" class="secondary-button" href="#" hidden download>Download source code</a>
+                <a id="learn-execution-link" class="secondary-button" href="#" hidden>Learn Execution</a>
+            </div>
         </section>
     </aside>
 </div>
@@ -63,6 +66,7 @@
     <div id="exam-confirm" class="exam-blocker" role="dialog" aria-modal="true" aria-labelledby="exam-confirm-title" hidden><section><h2 id="exam-confirm-title">Submit assessment?</h2><p id="exam-submit-summary"></p><button type="button" id="exam-confirm-submit" class="primary-link">Confirm submission</button><button type="button" id="exam-cancel-submit" class="secondary-button">Keep working</button></section></div>
     <button type="button" id="exam-report-problem" class="exam-report">Report a technical problem</button>
     <footer class="exam-shell-footer"><span>FOUNDEV LEARNING STUDIO</span><span>Take your time. Your progress saves automatically.</span></footer>
+    <div id="exam-watermark" class="exam-watermark" aria-hidden="true" hidden></div>
 </section>
 </body>
 </html>

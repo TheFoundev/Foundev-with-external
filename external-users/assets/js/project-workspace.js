@@ -12,7 +12,7 @@
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     })[character]);
     const state = { project: null, modules: [], items: [], active: null, tool: "notes", notes: [], workspace: null, sourceCode: null, exam: null };
-    const examState = { questions: [], answers: {}, index: 0, attemptId: 0, endsAt: 0, skew: 0, timer: 0, autosave: 0, sync: 0, debounce: 0, violations: 0, maxViolations: 3, busy: false, submitting: false, settings: null, assessmentKey: "", listeners: null, historyGuard: false, saveQueue: Promise.resolve(), lastWarning: 0 };
+    const examState = { questions: [], answers: {}, index: 0, attemptId: 0, endsAt: 0, skew: 0, timer: 0, autosave: 0, sync: 0, debounce: 0, captureShieldTimer: 0, violations: 0, maxViolations: 3, busy: false, submitting: false, settings: null, assessmentKey: "", candidate: null, listeners: null, historyGuard: false, saveQueue: Promise.resolve(), lastWarning: 0 };
 
     function stateMessage(title, detail, link = true) {
         const box = $("#workspace-state");
@@ -351,7 +351,13 @@
         const sourceCard = $("#source-code-card");
         const sourceLink = $("#source-code-download");
         const sourceDetail = $("#source-code-detail");
+        const executionLink = $("#learn-execution-link");
         sourceCard.hidden = false;
+        const executionUrl = new URL("project-execution.html", location.href);
+        executionUrl.searchParams.set("project", String(projectId));
+        if (state.active?.stable_key) executionUrl.searchParams.set("item", state.active.stable_key);
+        executionLink.href = executionUrl.href;
+        executionLink.hidden = false;
         if (state.sourceCode) {
             sourceDetail.textContent = `${state.sourceCode.filename} · ${formatBytes(state.sourceCode.size_bytes)}`;
             sourceLink.href = state.sourceCode.download_url;
@@ -428,14 +434,15 @@
     }
     function examStorageKey(id) { return `foundev-assessment-${projectId}-${id}`; }
     function showExam() { $("#assessment-exam").hidden = false; document.body.classList.add("assessment-locked"); }
-    function hideExam() { $("#assessment-exam").hidden = true; document.body.classList.remove("assessment-locked"); }
+    function hideExam() { $("#assessment-exam").hidden = true; $("#assessment-exam").classList.remove("is-capture-shield"); $("#exam-watermark").hidden = true; document.body.classList.remove("assessment-locked"); }
     function showAssessmentResults(review, title, progress = null, certificate = null) {
         if (!review) return false;
         const view = $("#exam-results-view");
         $("#exam-title").textContent = title || "Assessment results";
         $("#exam-start-view").hidden = true; $("#exam-question-view").hidden = true; view.hidden = false;
-        const outcomeText = progress?.passed ? (certificate ? "Assessment passed. You have completed the project." : "Assessment passed. The next module is unlocked.") : progress?.failed ? (certificate ? "Assessment failed after 3 attempts and counts as 0% toward your final score." : "Assessment failed after 3 attempts. The next module is now unlocked.") : "You need more than 50% to pass. Try again!";
-        view.innerHTML = `<div class="results-kicker">ASSESSMENT REVIEW</div><div class="results-hero"><div class="results-score"><span>YOUR SCORE</span><strong>${esc(review.score)}<small>%</small></strong><i style="--score:${Math.max(0,Math.min(100,Number(review.score)||0))}%"></i></div><div class="results-heading"><h2>${progress?.passed ? "Assessment passed" : progress?.failed ? "Assessment complete" : "Keep going"}</h2><p>${esc(outcomeText)}</p>${progress?.retry_available ? `<small>Attempt ${Number(progress.attempts_used)} of ${Number(progress.max_attempts)} · You need more than 50% to pass</small>` : ""}</div></div><div class="results-stats"><div><strong>${Number(review.correct_count)}</strong><span>Correct</span></div><div><strong>${Number(review.wrong_count)}</strong><span>Incorrect</span></div><div><strong>${Number(progress?.attempts_used || 1)}<small> / ${Number(progress?.max_attempts || 3)}</small></strong><span>Attempts used</span></div></div><section class="review-section"><div class="review-section-heading"><div><span>QUESTION BY QUESTION</span><h3>Your answers</h3></div><p>The review shows how your selected answers scored. Correct options are not shown.</p></div>${(review.questions || []).map((question, index) => `<article class="exam-review-item ${question.is_correct ? "is-correct" : "is-wrong"}"><span class="review-question-number">${String(index + 1).padStart(2,"0")}</span><div class="review-question-copy"><h4>${esc(question.question_text)}</h4><p class="exam-review-status">${question.is_correct ? "Correct choice" : "Incorrect choice"}</p><p class="review-your-choice"><span>Your choice</span><strong>${esc((question.selected_answers || []).join(", ") || "No answer selected")}</strong></p>${!question.is_correct && progress?.retry_available ? "<p class=\"exam-try-again\">Try again!</p>" : ""}</div></article>`).join("")}</section><div class="results-actions">${progress?.retry_available ? '<button type="button" class="primary-link" id="exam-retry-button">Try again</button>' : ""}<button type="button" class="secondary-button" id="exam-results-close">Return to project</button></div>${certificate?.certificate_code ? `<p class="exam-certificate-issued">Your project certificate is ready. <a href="../api/certificate.php?code=${encodeURIComponent(certificate.certificate_code)}" target="_blank" rel="noopener">View certificate</a></p>` : ""}`;
+        const outcomeText = progress?.passed ? (certificate ? "Assessment passed. You have completed the project." : "Assessment passed. The next module is unlocked.") : progress?.failed ? (certificate ? "Three attempts are complete. Your best score is included in your final project score." : "Three attempts are complete. Your best score is recorded and the next module is now unlocked.") : "You need more than 50% to pass. Try again!";
+        const bestScore = progress?.best_score ?? review.score;
+        view.innerHTML = `<div class="results-kicker">ASSESSMENT REVIEW</div><div class="results-hero"><div class="results-score"><span>THIS ATTEMPT</span><strong>${esc(review.score)}<small>%</small></strong><i style="--score:${Math.max(0,Math.min(100,Number(review.score)||0))}%"></i></div><div class="results-heading"><h2>${progress?.passed ? "Assessment passed" : progress?.failed ? "Assessment complete" : "Keep going"}</h2><p>${esc(outcomeText)}</p>${progress?.retry_available ? `<small>Attempt ${Number(progress.attempts_used)} of ${Number(progress.max_attempts)} · You need more than 50% to pass</small>` : ""}</div></div><div class="assessment-best-result"><span>BEST SCORE RECORDED FOR THIS ASSESSMENT</span><strong>${esc(bestScore)}%</strong></div><div class="results-stats"><div><strong>${Number(review.correct_count)}</strong><span>Correct</span></div><div><strong>${Number(review.wrong_count)}</strong><span>Incorrect</span></div><div><strong>${Number(progress?.attempts_used || 1)}<small> / ${Number(progress?.max_attempts || 3)}</small></strong><span>Attempts used</span></div></div><section class="review-section"><div class="review-section-heading"><div><span>QUESTION BY QUESTION</span><h3>Your answers</h3></div><p>The review shows how your selected answers scored. Correct options are not shown.</p></div>${(review.questions || []).map((question, index) => `<article class="exam-review-item ${question.is_correct ? "is-correct" : "is-wrong"}"><span class="review-question-number">${String(index + 1).padStart(2,"0")}</span><div class="review-question-copy"><h4>${esc(question.question_text)}</h4><p class="exam-review-status">${question.is_correct ? "Correct choice" : "Incorrect choice"}</p><p class="review-your-choice"><span>Your choice</span><strong>${esc((question.selected_answers || []).join(", ") || "No answer selected")}</strong></p>${!question.is_correct && progress?.retry_available ? "<p class=\"exam-try-again\">Try again!</p>" : ""}</div></article>`).join("")}</section><div class="results-actions">${progress?.retry_available ? '<button type="button" class="primary-link" id="exam-retry-button">Try again</button>' : ""}<button type="button" class="secondary-button" id="exam-results-close">Return to project</button></div>${certificate?.certificate_code ? `<p class="exam-certificate-issued">Your project certificate is ready. <a href="../api/certificate.php?code=${encodeURIComponent(certificate.certificate_code)}" target="_blank" rel="noopener">View certificate</a></p>` : ""}`;
         showExam(); document.body.classList.remove("assessment-locked");
         return true;
     }
@@ -453,6 +460,7 @@
             const data = await assessmentRequest(assessmentUrl(key));
             if (!data.configured) { window.alert(data.message || "Assessment settings are not configured yet."); return; }
             const assessment = data.assessment;
+            examState.candidate = data.candidate || null;
             const active = data.active_attempt;
             if (data.terminal_attempt) {
                 const final = data.terminal_attempt;
@@ -465,7 +473,7 @@
             $("#exam-results-view").hidden = true;
             const startView = $("#exam-start-view");
             const supported = isDesktopExamSupported();
-            startView.innerHTML = `<div class="assessment-welcome"><span class="assessment-status-tag">${active ? "IN PROGRESS" : "ASSESSMENT"}</span><h2>${esc(title)}</h2><p>${esc(assessment.instructions || "Take your time, read each question carefully, and submit when you are ready.")}</p></div><div class="assessment-facts"><div><span>TIME LIMIT</span><strong>${Number(assessment.duration_minutes)} <small>minutes</small></strong></div><div><span>QUESTIONS</span><strong>${Number(assessment.question_count)}</strong></div><div><span>ATTEMPTS</span><strong>${Number(assessment.attempts_used)} <small>of ${Number(assessment.max_attempts)}</small></strong></div></div><div class="assessment-guidance"><strong>Before you begin</strong><ul><li>Your timer continues once started and cannot be paused.</li><li>Stay in fullscreen and keep this assessment window active.</li><li>You need a score above 50% to pass this assessment.</li></ul></div>${assessment.deadline_at ? `<p class="assessment-deadline">Available until ${esc(assessment.deadline_at)} UTC</p>` : ""}${!supported ? "<p class=\"assessment-alert\" role=\"alert\">Use a desktop or laptop browser with fullscreen support to take this assessment.</p>" : active ? "<button type=\"button\" class=\"primary-link\" id=\"exam-start-button\">Resume assessment</button>" : `<label class="assessment-ack"><input type="checkbox" id="exam-understood"><span>I understand the assessment rules.</span></label><button type="button" class="primary-link" id="exam-start-button" disabled>${data.can_start ? "Start assessment" : "Assessment unavailable"}</button>${!data.can_start ? "<p class=\"assessment-alert\">This assessment is not currently available or all attempts have been used.</p>" : ""}`}`;
+            startView.innerHTML = `<div class="assessment-welcome"><span class="assessment-status-tag">${active ? "IN PROGRESS" : "ASSESSMENT"}</span><h2>${esc(title)}</h2><p>${esc(assessment.instructions || "Take your time, read each question carefully, and submit when you are ready.")}</p></div><div class="assessment-facts"><div><span>TIME LIMIT</span><strong>${Number(assessment.duration_minutes)} <small>minutes</small></strong></div><div><span>QUESTIONS</span><strong>${Number(assessment.question_count)}</strong></div><div><span>ATTEMPTS</span><strong>${Number(assessment.attempts_used)} <small>of ${Number(assessment.max_attempts)}</small></strong></div></div>${data.attempt_progress?.best_score !== null && data.attempt_progress?.best_score !== undefined ? `<div class="assessment-best-result"><span>BEST SCORE SO FAR</span><strong>${esc(data.attempt_progress.best_score)}%</strong></div>` : ""}<div class="assessment-guidance"><strong>Before you begin</strong><ul><li>Your timer continues once started and cannot be paused.</li><li>Stay in fullscreen and keep this assessment window active.</li><li>You need a score above 50% to pass; your best score across attempts is recorded.</li><li>Screen capture cannot be fully blocked by a browser. This assessment uses identity watermarking and capture deterrents.</li></ul></div>${assessment.deadline_at ? `<p class="assessment-deadline">Available until ${esc(assessment.deadline_at)} UTC</p>` : ""}${!supported ? "<p class=\"assessment-alert\" role=\"alert\">Use a desktop or laptop browser with fullscreen support to take this assessment.</p>" : active ? "<button type=\"button\" class=\"primary-link\" id=\"exam-start-button\">Resume assessment</button>" : `<label class="assessment-ack"><input type="checkbox" id="exam-understood"><span>I understand the assessment rules.</span></label><button type="button" class="primary-link" id="exam-start-button" disabled>${data.can_start ? "Start assessment" : "Assessment unavailable"}</button>${!data.can_start ? "<p class=\"assessment-alert\">This assessment is not currently available or all attempts have been used.</p>" : ""}`}`;
             startView.insertAdjacentHTML("beforeend", '<p><button type="button" class="secondary-button" id="exam-close">Return to project</button></p>');
             startView.hidden = false; $("#exam-question-view").hidden = true; showExam();
             const understood = $("#exam-understood");
@@ -489,6 +497,7 @@
             $("#exam-retry-error")?.remove();
             examState.endsAt = parseServerTime(data.attempt.ends_at); examState.skew = parseServerTime(data.server_time) - Date.now();
             examState.violations = Number(data.attempt.violation_count || 0); examState.maxViolations = Number(data.attempt.max_violations || settings.max_violations || 3);
+            renderExamWatermark(Number(data.attempt.id));
             const backup = JSON.parse(localStorage.getItem(examStorageKey(examState.attemptId)) || "{}");
             for (const [qid, value] of Object.entries(backup)) if (!examState.answers[qid]) examState.answers[qid] = value;
             examState.index = Math.max(0, Math.min(examState.questions.length - 1, Number(sessionStorage.getItem(examStorageKey(examState.attemptId) + "-index") || 0)));
@@ -525,6 +534,20 @@
         $("#exam-flag").textContent = examState.answers[question.question_id]?.flagged ? "Remove flag" : "Flag for review";
         $("#exam-previous").disabled = examState.index === 0; $("#exam-next").disabled = examState.index >= examState.questions.length - 1;
         sessionStorage.setItem(examStorageKey(examState.attemptId) + "-index", String(examState.index));
+    }
+    function renderExamWatermark(attemptId) {
+        const watermark = $("#exam-watermark");
+        const identity = [examState.candidate?.full_name || examState.candidate?.name, examState.candidate?.email].filter(Boolean).join(" · ");
+        const label = `FOUNDEV ASSESSMENT · ${identity || "Authenticated student"} · Attempt ${attemptId}`;
+        watermark.replaceChildren();
+        for (let i = 0; i < 15; i++) { const mark = document.createElement("span"); mark.textContent = label; watermark.append(mark); }
+        watermark.hidden = false;
+    }
+    function obscureExamCapture() { $("#assessment-exam").classList.add("is-capture-shield"); }
+    function restoreExamCapture() {
+        if (document.visibilityState === "visible" && document.hasFocus() && document.fullscreenElement) {
+            $("#assessment-exam").classList.remove("is-capture-shield");
+        }
     }
     function saveCurrentAnswer() {
         const q = examState.questions[examState.index]; if (!q || !examState.attemptId) return;
@@ -564,14 +587,26 @@
     }
     function installExamLock() {
         const handlers = {
-            fullscreenchange: () => { if (!document.fullscreenElement) markLockViolation("fullscreen_exit"); },
-            visibilitychange: () => { if (document.visibilityState === "hidden") markLockViolation("visibility_hidden"); },
-            blur: () => markLockViolation("window_blur"),
+            fullscreenchange: () => { if (!document.fullscreenElement) { obscureExamCapture(); markLockViolation("fullscreen_exit"); } else restoreExamCapture(); },
+            visibilitychange: () => { if (document.visibilityState === "hidden") { obscureExamCapture(); markLockViolation("visibility_hidden"); } else restoreExamCapture(); },
+            blur: () => { obscureExamCapture(); markLockViolation("window_blur"); },
+            focus: restoreExamCapture,
             contextmenu: event => { event.preventDefault(); markLockViolation("context_menu"); },
             copy: event => { event.preventDefault(); markLockViolation("copy_paste"); },
             cut: event => { event.preventDefault(); markLockViolation("copy_paste"); },
             paste: event => { event.preventDefault(); markLockViolation("copy_paste"); },
-            keydown: event => { const key = event.key.toLowerCase(); if (key === "f12" || (event.ctrlKey && ["u", "s", "p"].includes(key)) || (event.ctrlKey && event.shiftKey && ["i", "j", "c"].includes(key))) { event.preventDefault(); markLockViolation("blocked_shortcut"); } },
+            keydown: event => {
+                const key = String(event.key || "").toLowerCase();
+                const captureShortcut = key === "printscreen" || key === "print" || event.code === "PrintScreen"
+                    || (event.metaKey && event.shiftKey && ["s", "3", "4", "5"].includes(key));
+                if (captureShortcut) {
+                    event.preventDefault(); obscureExamCapture(); markLockViolation("screenshot_shortcut");
+                    clearTimeout(examState.captureShieldTimer);
+                    examState.captureShieldTimer = setTimeout(restoreExamCapture, 1800);
+                    return;
+                }
+                if (key === "f12" || (event.ctrlKey && ["u", "s", "p"].includes(key)) || (event.ctrlKey && event.shiftKey && ["i", "j", "c"].includes(key))) { event.preventDefault(); markLockViolation("blocked_shortcut"); }
+            },
             popstate: () => { history.pushState({ exam: true }, "", location.href); markLockViolation("back_navigation"); },
             beforeunload: event => { event.preventDefault(); event.returnValue = ""; }
         };
@@ -586,6 +621,9 @@
     async function markLockViolation(type) {
         if (violationLatch || !examState.attemptId || examState.busy) return;
         violationLatch = true; $("#exam-blocker").hidden = false;
+        $("#exam-blocker-title").textContent = type === "screenshot_shortcut" ? "Screen capture shortcut detected" : "Return to fullscreen to continue";
+        $("#exam-blocker p").textContent = type === "screenshot_shortcut" ? "The question has been obscured and this event recorded. Browser controls cannot block every operating-system capture method." : "Your timer continues while you are away.";
+        $("#exam-return-fullscreen").textContent = type === "screenshot_shortcut" ? "Continue assessment" : "Return to assessment";
         setTimeout(() => { violationLatch = false; }, 1800);
         await logExamViolation(type);
     }
@@ -612,6 +650,7 @@
     }
     async function releaseLock() {
         clearInterval(examState.timer); clearInterval(examState.autosave); clearInterval(examState.sync); clearTimeout(examState.debounce);
+        clearTimeout(examState.captureShieldTimer); examState.captureShieldTimer = 0;
         examState.timer = examState.autosave = examState.sync = examState.debounce = 0; removeExamLock();
         $("#exam-blocker").hidden = true; $("#exam-confirm").hidden = true; hideExam();
         if (document.fullscreenElement && document.exitFullscreen) { try { await document.exitFullscreen(); } catch {} }
@@ -695,7 +734,7 @@
             await completeExam({ reason: "manual", message: "Assessment submitted." });
         }
         if (event.target.closest("#exam-cancel-submit")) $("#exam-confirm").hidden = true;
-        if (event.target.closest("#exam-return-fullscreen")) { try { await document.documentElement.requestFullscreen(); $("#exam-blocker").hidden = true; } catch { $("#exam-save-status").textContent = "Fullscreen could not be restored."; } }
+        if (event.target.closest("#exam-return-fullscreen")) { try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen(); $("#exam-blocker").hidden = true; restoreExamCapture(); } catch { $("#exam-save-status").textContent = "Fullscreen could not be restored."; } }
         if (event.target.closest("#exam-report-problem")) {
             if (examState.attemptId && window.confirm("Send a technical problem report to the project reviewer?")) {
                 const note = window.prompt("Describe the problem (up to 2,000 characters):");

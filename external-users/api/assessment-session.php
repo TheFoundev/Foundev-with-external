@@ -106,6 +106,7 @@ try {
                 'violation_count' => (int) $active['violation_count'],
             ] : null,
             'attempt_progress' => $assessmentProgress,
+            'candidate' => ['name' => (string) ($user['full_name'] ?? ''), 'email' => (string) ($user['email'] ?? '')],
             'terminal_attempt' => $terminal ? [
                 'id' => (int) $terminal['id'], 'status' => (string) $terminal['status'],
                 'score' => $terminal['score'] === null ? null : (float) $terminal['score'],

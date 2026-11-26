@@ -50,7 +50,7 @@
         form.elements.duration_minutes.value = row.duration_minutes || "";
         form.elements.available_from.value = localDateTime(row.available_from);
         form.elements.deadline_at.value = localDateTime(row.deadline_at);
-        form.elements.max_attempts.value = row.max_attempts || 1;
+        form.elements.max_attempts.value = row.max_attempts || 3;
         form.elements.max_violations.value = row.max_violations || 3;
         form.elements.show_score_on_submit.checked = Boolean(row.show_score_on_submit);
         form.elements.log_resume_as_violation.checked = Boolean(row.log_resume_as_violation);
